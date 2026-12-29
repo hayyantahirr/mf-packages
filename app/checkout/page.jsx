@@ -3,8 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "@/config/firebase";
+import { createOrder } from "@/api/orders";
 import { clearCart } from "@/component/cart/cartSlice";
 import {
   ChevronLeft,
@@ -119,11 +118,10 @@ export default function CheckoutPage() {
         totalAmountPKR: grandTotalPKR,    // Original PKR for reference
         currencyUsed: selectedCurrency,
         exchangeRateAtTimeOfPurchase: exchangeRates[selectedCurrency] || 1,
-        createdAt: serverTimestamp(),
       };
 
-      // Writing to Firestore 'orders' collection
-      await addDoc(collection(db, "orders"), orderData);
+      // Writing to Firestore 'orders' collection via API layer
+      await createOrder(orderData);
 
       // POST-ORDER ACTIONS:
       // Reset the Redux cart persistence state

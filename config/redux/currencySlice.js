@@ -1,23 +1,17 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-// Environmental API Key configuration
-const API_KEY = process.env.NEXT_PUBLIC_CURRENCY_API_KEY;
-
-if (!API_KEY) {
-  console.error("Missing NEXT_PUBLIC_CURRENCY_API_KEY Environment Variable");
-}
-
-const API_URL = `https://v6.exchangerate-api.com/v6/${API_KEY}/latest/PKR`;
-
+// Calls the internal Next.js API route so the currency API key stays on the server.
 export const fetchExchangeRates = createAsyncThunk(
   "currency/fetchRates",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get(API_URL);
+      const response = await axios.get("/api/currency");
       return response.data.conversion_rates;
     } catch (error) {
-      return rejectWithValue(error.message);
+      return rejectWithValue(
+        error.response?.data?.error || error.message,
+      );
     }
   }
 );

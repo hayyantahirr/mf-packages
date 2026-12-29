@@ -8,8 +8,7 @@ import {
   Recycle,
   Globe,
 } from "lucide-react";
-import { db } from "@/config/firebase";
-import { collection, getDocs, query, orderBy } from "firebase/firestore";
+import { getBlogs } from "@/api/blogs";
 
 import BlogGrid from "./BlogGrid";
 
@@ -26,50 +25,10 @@ const BlogsPage = async () => {
   let error = null;
 
   try {
-    const blogsRef = collection(db, "blogs");
-    const q = query(blogsRef, orderBy("date", "desc"));
-    const querySnapshot = await getDocs(q);
-
-    blogs = querySnapshot.docs.map((doc) => {
-      const data = doc.data();
-      // Sanitize data for Client Component: convert Timestamps to serializable values
-      const sanitizedData = { ...data };
-
-      if (data.createdAt && typeof data.createdAt.toMillis === "function") {
-        sanitizedData.createdAt = data.createdAt.toMillis();
-      }
-      if (data.updatedAt && typeof data.updatedAt.toMillis === "function") {
-        sanitizedData.updatedAt = data.updatedAt.toMillis();
-      }
-
-      return {
-        id: doc.id,
-        ...sanitizedData,
-      };
-    });
+    blogs = await getBlogs();
   } catch (err) {
     console.error("Error fetching blogs:", err);
-    try {
-      const querySnapshot = await getDocs(collection(db, "blogs"));
-      blogs = querySnapshot.docs.map((doc) => {
-        const data = doc.data();
-        const sanitizedData = { ...data };
-
-        if (data.createdAt && typeof data.createdAt.toMillis === "function") {
-          sanitizedData.createdAt = data.createdAt.toMillis();
-        }
-        if (data.updatedAt && typeof data.updatedAt.toMillis === "function") {
-          sanitizedData.updatedAt = data.updatedAt.toMillis();
-        }
-
-        return {
-          id: doc.id,
-          ...sanitizedData,
-        };
-      });
-    } catch (innerErr) {
-      error = "Failed to load blogs. Please try again later.";
-    }
+    error = "Failed to load blogs. Please try again later.";
   }
 
   return (

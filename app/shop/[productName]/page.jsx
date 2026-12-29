@@ -1,8 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { db } from "@/config/firebase";
-import { collection, query, where, getDocs } from "firebase/firestore";
+import { getProductVariations } from "@/api/products";
 import {
   ArrowLeft,
   ShoppingCart,
@@ -36,31 +35,7 @@ export default async function ProductVariationsPage({ params }) {
   let error = null;
 
   try {
-    const q = query(
-      collection(db, "products"),
-      where("name", "==", productName),
-    );
-    const querySnapshot = await getDocs(q);
-    variations = querySnapshot.docs.map((doc) => {
-      const data = doc.data();
-      // Serialize Firestore Timestamps to ISO strings
-      const serializedData = Object.entries(data).reduce(
-        (acc, [key, value]) => {
-          if (value && typeof value === "object" && "seconds" in value) {
-            acc[key] = new Date(value.seconds * 1000).toISOString();
-          } else {
-            acc[key] = value;
-          }
-          return acc;
-        },
-        {},
-      );
-
-      return {
-        id: doc.id,
-        ...serializedData,
-      };
-    });
+    variations = await getProductVariations(productName);
   } catch (err) {
     console.error("Error fetching variations:", err);
     error = "Unable to load product variations. Please try again later.";

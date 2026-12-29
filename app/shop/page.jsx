@@ -1,8 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { db } from "@/config/firebase";
-import { collection, getDocs } from "firebase/firestore";
+import { getProducts } from "@/api/products";
 
 export const metadata = {
   title: "Shop Packaging | Certified Kraft Pouches & Custom Bags",
@@ -91,28 +90,7 @@ export default async function ShopPage({ searchParams }) {
   let error = null;
 
   try {
-    const querySnapshot = await getDocs(collection(db, "products"));
-    products = querySnapshot.docs.map((doc) => {
-      const data = doc.data();
-      // Serialize non-plain objects like Firestore Timestamps
-      const serializedData = Object.entries(data).reduce(
-        (acc, [key, value]) => {
-          if (value && typeof value === "object" && "seconds" in value) {
-            // It's likely a Firestore Timestamp
-            acc[key] = new Date(value.seconds * 1000).toISOString();
-          } else {
-            acc[key] = value;
-          }
-          return acc;
-        },
-        {},
-      );
-
-      return {
-        id: doc.id,
-        ...serializedData,
-      };
-    });
+    products = await getProducts();
   } catch (err) {
     console.error("Error fetching products:", err);
     error = "Unable to connect to inventory. Please refresh the page.";

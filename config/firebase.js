@@ -21,8 +21,7 @@ if (!firebaseConfig.projectId) missingVars.push("NEXT_PUBLIC_FIREBASE_PROJECT_ID
 if (!firebaseConfig.storageBucket) missingVars.push("NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET");
 if (!firebaseConfig.messagingSenderId) missingVars.push("NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID");
 if (!firebaseConfig.appId) missingVars.push("NEXT_PUBLIC_FIREBASE_APP_ID");
-// Also check for other critical environment variables
-if (!process.env.NEXT_PUBLIC_CURRENCY_API_KEY) missingVars.push("NEXT_PUBLIC_CURRENCY_API_KEY");
+// Also check for other critical client environment variables
 if (!process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME) missingVars.push("NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME");
 if (!process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET) missingVars.push("NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET");
 

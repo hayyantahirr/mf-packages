@@ -2,17 +2,15 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, Clock, ArrowLeft, Leaf, Recycle, Globe } from "lucide-react";
-import { db } from "@/config/firebase";
-import { doc, getDoc } from "firebase/firestore";
+import { getBlogById } from "@/api/blogs";
 import { notFound } from "next/navigation";
 import { getOptimizedImageUrl } from "@/config/utils/imageUtils";
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
   try {
-    const blogDoc = await getDoc(doc(db, "blogs", id));
-    if (blogDoc.exists()) {
-      const blog = blogDoc.data();
+    const blog = await getBlogById(id);
+    if (blog) {
       return {
         title: `${blog.title} | MF Packages Blog`,
         description: blog.content 
@@ -63,10 +61,7 @@ export default async function BlogPage({ params }) {
   let blog = null;
 
   try {
-    const blogDoc = await getDoc(doc(db, "blogs", id));
-    if (blogDoc.exists()) {
-      blog = { id: blogDoc.id, ...blogDoc.data() };
-    }
+    blog = await getBlogById(id);
   } catch (error) {
     console.error("Error fetching blog:", error);
   }

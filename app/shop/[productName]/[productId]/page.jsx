@@ -1,25 +1,15 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { db } from "@/config/firebase";
-import {
-  doc,
-  getDoc,
-  collection,
-  query,
-  where,
-  getDocs,
-} from "firebase/firestore";
+import { getProductById, getProductVariations } from "@/api/products";
 import { calculateTieredPrice } from "@/config/utils/pricing";
 import { getOptimizedImageUrl } from "@/config/utils/imageUtils";
 
 export async function generateMetadata({ params }) {
   const { productName, productId } = await params;
   try {
-    const docRef = doc(db, "products", productId);
-    const docSnap = await getDoc(docRef);
-    if (docSnap.exists()) {
-      const product = docSnap.data();
+    const product = await getProductById(productId);
+    if (product) {
       return {
         title: `${product.name} (${product.size || ""}) | Custom Printed Pouches`,
         description: `Buy custom printed ${product.name}. Size: ${product.size || "multiple sizes"}. Minimum Order Qty: ${product.moq || "low MOQ"}. Eco-friendly material structure: ${typeof product.materialStructure === "object" ? "multi-layered laminates" : product.materialStructure}. Get a free quote today.`,
@@ -192,52 +182,13 @@ export default async function SingleProductPage({ params }) {
   let error = null;
 
   try {
-    const docRef = doc(db, "products", productId);
-    const docSnap = await getDoc(docRef);
+    product = await getProductById(productId);
 
-    if (docSnap.exists()) {
-      const data = docSnap.data();
-      // Serialize Firestore Timestamps
-      const serializedData = Object.entries(data).reduce(
-        (acc, [key, value]) => {
-          if (value && typeof value === "object" && "seconds" in value) {
-            acc[key] = new Date(value.seconds * 1000).toISOString();
-          } else {
-            acc[key] = value;
-          }
-          return acc;
-        },
-        {},
-      );
-
-      product = {
-        id: docSnap.id,
-        ...serializedData,
-      };
-      console.log(product);
+    if (product) {
       // Fetch all variations under this product name to compute AggregateOffer pricing bounds
       let variations = [];
       try {
-        const q = query(
-          collection(db, "products"),
-          where("name", "==", productName),
-        );
-        const querySnapshot = await getDocs(q);
-        variations = querySnapshot.docs.map((doc) => {
-          const d = doc.data();
-          const serialized = Object.entries(d).reduce((acc, [key, value]) => {
-            if (value && typeof value === "object" && "seconds" in value) {
-              acc[key] = new Date(value.seconds * 1000).toISOString();
-            } else {
-              acc[key] = value;
-            }
-            return acc;
-          }, {});
-          return {
-            id: doc.id,
-            ...serialized,
-          };
-        });
+        variations = await getProductVariations(productName);
       } catch (variationErr) {
         console.error(
           "Error fetching product variations for pricing schema:",

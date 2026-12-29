@@ -12,8 +12,7 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
-import { db } from "@/config/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { submitContactForm } from "@/api/contacts";
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -36,11 +35,7 @@ const ContactPage = () => {
     setErrorMsg("");
 
     try {
-      const docRef = await addDoc(collection(db, "contacts"), {
-        ...formData,
-        isSeen: false,
-        createdAt: serverTimestamp(),
-      });
+      const docRef = await submitContactForm(formData);
       console.log("Document written with ID: ", docRef.id);
       setStatus("success");
       setFormData({
