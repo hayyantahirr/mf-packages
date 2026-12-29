@@ -4,7 +4,6 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/generate-samples-registry.js && next dev",
-    "seo": "node scripts/generate-seo.js",
     "build": "node scripts/generate-samples-registry.js && next build",
     "start": "next start",
     "lint": "eslint"
