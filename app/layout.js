@@ -5,6 +5,7 @@ import Navbar from "@/component/Navbar";
 import Footer from "@/component/Footer";
 import ReduxProvider from "@/config/redux/ReduxProvider";
 import JsonLd from "@/component/JsonLd";
+import AiReferralTracker from "@/component/AiReferralTracker";
 import { buildSiteGraphSchema } from "@/config/utils/schema";
 
 const geistSans = Geist({
@@ -68,6 +69,7 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} antialiased bg-brand-bg text-brand-text`}
       >
         <JsonLd id="mf-site-schema" data={siteGraphSchema} />
+        <AiReferralTracker />
         <ReduxProvider>
           <Navbar />
           {children}

@@ -71,3 +71,11 @@ export function trackGenerateLead({ subject = "Quote Request" } = {}) {
     subject,
   });
 }
+
+export function trackAiReferral({ source, referrer, landingPath } = {}) {
+  trackGAEvent("ai_referral_visit", {
+    ai_source: source || "unknown",
+    referrer_host: referrer || "",
+    landing_path: landingPath || "/",
+  });
+}

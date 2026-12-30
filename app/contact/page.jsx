@@ -216,7 +216,7 @@ const ContactPage = () => {
 
               {/* Email */}
               <a
-                href="mailto:info@mfpackages.com"
+                href="mailto:mfpackages0@gmail.com"
                 className="flex items-center space-x-4 bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 border border-brand-dark/5 group"
               >
                 <div className="p-3 bg-brand-orange rounded-xl">
@@ -227,7 +227,7 @@ const ContactPage = () => {
                     Email Us
                   </div>
                   <div className="text-brand-dark font-bold group-hover:text-brand-orange transition-colors break-all">
-                    info@mfpackages.com
+                    mfpackages0@gmail.com
                   </div>
                 </div>
               </a>

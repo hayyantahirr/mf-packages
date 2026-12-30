@@ -406,6 +406,81 @@ export default async function ProductVariationsPage({ params }) {
           </div>
         </section>
 
+        {/* Answer-First Product Specifications & Buying Summary (AEO / GEO) */}
+        <section
+          aria-labelledby="quick-specs-heading"
+          className="bg-white rounded-[2.5rem] border border-gray-100 shadow-sm p-8 md:p-10 space-y-6"
+        >
+          <div className="space-y-2 border-b border-gray-100 pb-5">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-orange">
+              Wholesale Summary
+            </span>
+            <h2
+              id="quick-specs-heading"
+              className="text-xl md:text-2xl font-black text-brand-dark uppercase tracking-tight"
+            >
+              {productName} — Key Specifications &amp; Ordering Facts
+            </h2>
+            <p className="text-sm text-brand-dark/75 leading-relaxed max-w-4xl">
+              {productName} is available from MF Packages in{" "}
+              <strong>
+                {sortedVariations.length}{" "}
+                {sortedVariations.length === 1 ? "size" : "sizes"}
+              </strong>
+              {sortedVariations[0]?.size &&
+              sortedVariations[sortedVariations.length - 1]?.size &&
+              sortedVariations.length > 1
+                ? ` (${sortedVariations[0].size} CM to ${sortedVariations[sortedVariations.length - 1].size} CM)`
+                : sortedVariations[0]?.size
+                  ? ` (${sortedVariations[0].size} CM)`
+                  : ""}
+              {Number.isFinite(minPrice) && Number.isFinite(maxPrice)
+                ? `, priced from Rs. ${minPrice}${maxPrice > minPrice ? ` to Rs. ${maxPrice}` : ""} per piece`
+                : ""}
+              . Stock plain pouches start at <strong>50 PCS MOQ</strong>{" "}
+              (dispatched in 2–3 working days), while custom logo printing starts
+              at <strong>1,000 PCS MOQ</strong> with{" "}
+              <strong>no cylinder charges</strong> on stock sizes and express
+              worldwide delivery via DHL, UPS, and FedEx.
+            </p>
+          </div>
+
+          <dl className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+            <div className="p-4 rounded-2xl bg-brand-section/50 border border-gray-100">
+              <dt className="text-[10px] font-black uppercase tracking-widest text-brand-dark/50 mb-1">
+                Category
+              </dt>
+              <dd className="font-bold text-brand-dark">
+                {mainProduct.category || "Flexible Packaging"}
+              </dd>
+            </div>
+            <div className="p-4 rounded-2xl bg-brand-section/50 border border-gray-100">
+              <dt className="text-[10px] font-black uppercase tracking-widest text-brand-dark/50 mb-1">
+                In-Stock MOQ
+              </dt>
+              <dd className="font-bold text-brand-dark">
+                50 PCS (2–3 day dispatch)
+              </dd>
+            </div>
+            <div className="p-4 rounded-2xl bg-brand-section/50 border border-gray-100">
+              <dt className="text-[10px] font-black uppercase tracking-widest text-brand-dark/50 mb-1">
+                Custom Print MOQ
+              </dt>
+              <dd className="font-bold text-brand-orange">
+                1,000 PCS · No Cylinder Fee
+              </dd>
+            </div>
+            <div className="p-4 rounded-2xl bg-brand-section/50 border border-gray-100">
+              <dt className="text-[10px] font-black uppercase tracking-widest text-brand-dark/50 mb-1">
+                Certifications
+              </dt>
+              <dd className="font-bold text-brand-dark">
+                ISO 9001 · FDA · FSC Safe
+              </dd>
+            </div>
+          </dl>
+        </section>
+
         {/* Sizes & Wholesale Pricing Matrix Component */}
         <SizeComparisonTable
           productName={productName}

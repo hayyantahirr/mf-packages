@@ -11,14 +11,20 @@ export default function robots() {
         disallow: DISALLOWED_PATHS,
       },
       {
+        // Search discovery, user-triggered AI retrieval, and major index crawlers
         userAgent: [
           "Googlebot",
-          "GPTBot",
+          "Bingbot",
           "OAI-SearchBot",
           "ChatGPT-User",
+          "GPTBot",
+          "Claude-SearchBot",
+          "Claude-User",
           "ClaudeBot",
           "Claude-Web",
           "PerplexityBot",
+          "Perplexity-User",
+          "meta-webindexer",
           "Google-Extended",
           "Applebot-Extended",
         ],

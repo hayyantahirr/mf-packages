@@ -149,7 +149,7 @@ export const printingMethods = [
     badge: "Fastest",
     badgeColor: "bg-purple-600",
     icon: "⚡",
-    minQty: "200 pcs",
+    minQty: "500 pcs",
     timeline: "5–10 business days",
     description:
       "Single pass (digital inkjet) printing applies all colors simultaneously in a single pass over the substrate, eliminating plate setup entirely. This makes it the fastest route from artwork to finished pouch — perfect for short-run proofs, seasonal designs, and brands that need quick market testing.",

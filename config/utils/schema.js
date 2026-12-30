@@ -77,7 +77,7 @@ export function buildSiteGraphSchema() {
         description:
           "Wholesale flexible packaging manufacturer and custom pouch printing supplier operating across the USA, China, and Karachi, Pakistan since 2018.",
         foundingDate: "2018",
-        email: "info@mfpackages.com",
+        email: "mfpackages0@gmail.com",
         telephone: "+92-332-2464729",
         address: {
           "@type": "PostalAddress",
@@ -94,7 +94,7 @@ export function buildSiteGraphSchema() {
           {
             "@type": "ContactPoint",
             telephone: "+92-332-2464729",
-            email: "info@mfpackages.com",
+            email: "mfpackages0@gmail.com",
             contactType: "sales",
             areaServed: ["PK", "US", "CN", "GB", "AE"],
             availableLanguage: ["English", "Urdu"],
@@ -109,7 +109,7 @@ export function buildSiteGraphSchema() {
         image: `${SITE_URL}/about/factory.webp`,
         logo: `${SITE_URL}/logo.webp`,
         telephone: "+92-332-2464729",
-        email: "info@mfpackages.com",
+        email: "mfpackages0@gmail.com",
         priceRange: "$$",
         address: {
           "@type": "PostalAddress",
