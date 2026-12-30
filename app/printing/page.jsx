@@ -6,11 +6,33 @@ import PrintingMethodsSection from "@/component/printing/PrintingMethodsSection"
 import Breadcrumbs from "@/component/Breadcrumbs";
 
 export const metadata = {
-  title: "Printing Services | MF Packages",
+  title: "Custom Pouch Printing — Gravure, Screen & Offset",
   description:
-    "Explore MF Packages' premium printing services — Gravure and Screen Printing with minimum order quantities, turnaround times, and vibrant custom branding for your packaging.",
+    "Custom logo printing on stand-up pouches, kraft bags & coffee packaging. Choose Gravure, Screen, Offset, or Single Pass printing starting from 200–1,000 PCS MOQ with no cylinder charges.",
   alternates: {
     canonical: "/printing",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://mfpackages.com/printing",
+    title: "Custom Pouch Printing — Gravure, Screen & Offset | MF Packages",
+    description:
+      "Explore Gravure, Screen, Offset, and Single Pass pouch printing with transparent MOQs, turnaround times, and real production samples.",
+    images: [
+      {
+        url: "/printing-engineer.webp",
+        width: 1200,
+        height: 630,
+        alt: "MF Packages custom Gravure and Screen pouch printing services",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Pouch Printing — Gravure, Screen & Offset | MF Packages",
+    description:
+      "Custom logo printing on stand-up pouches and kraft bags starting from 1,000 PCS MOQ with no cylinder charges.",
+    images: ["/printing-engineer.webp"],
   },
 };
 
@@ -23,9 +45,11 @@ export default function PrintingPage() {
         <div className="absolute inset-0 z-0">
           <Image
             src="/print-banner.svg"
-            alt="Printing Hero Background"
+            alt=""
+            aria-hidden="true"
             fill
             priority
+            fetchPriority="high"
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-brand-dark/85" />

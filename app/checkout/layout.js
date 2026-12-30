@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Secure Checkout | MF Packages",
+  title: "Secure Checkout",
   description: "Complete your order with MF Packages. Secure payments, fast checkout, and global shipping options for your packaging solutions.",
   robots: {
     index: false,

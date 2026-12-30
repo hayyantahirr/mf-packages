@@ -10,8 +10,35 @@ import Sec5 from "@/component/home/Sec5";
 import React from "react";
 
 export const metadata = {
+  title: {
+    absolute: "MF Packages | Flexible Packaging & Custom Pouches",
+  },
+  description:
+    "Wholesale flexible packaging manufacturer in Karachi, Pakistan with China & USA presence. Order kraft stand-up zipper pouches, flat-bottom coffee bags & custom printed pouches from 1,000 PCS MOQ.",
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://mfpackages.com",
+    title: "MF Packages | Flexible Packaging & Custom Pouches",
+    description:
+      "Wholesale kraft paper stand-up zipper pouches, aluminum foil, coffee & retort bags with custom Gravure and Screen printing from 1,000 PCS MOQ.",
+    images: [
+      {
+        url: "/home_banner.webp",
+        width: 1200,
+        height: 630,
+        alt: "MF Packages custom stand-up pouches and flexible packaging catalog",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MF Packages | Flexible Packaging & Custom Pouches",
+    description:
+      "Wholesale kraft stand-up zipper pouches, coffee bags & custom logo printing from 1,000 PCS MOQ.",
+    images: ["/home_banner.webp"],
   },
 };
 

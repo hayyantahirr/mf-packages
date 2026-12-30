@@ -10,8 +10,9 @@ const slides = [
     image: "/hero-ai-images/trans_kraft_paper_mockup.webp",
     titlePart: "Biodegradable Kraft paper",
     subtext:
-      "Elevate your coffee brand with our high-barrier aroma-locking coffee pouches, built to preserve freshness and lock in aroma.",
+      "Showcase your food and dry-goods brand with food-grade biodegradable kraft paper stand-up zipper pouches — wholesale stock from 50 PCS and custom logo printing from 1,000 PCS.",
     badge: "Premium Kraft Pouches",
+    alt: "Biodegradable kraft paper stand-up zipper pouch with clear display window by MF Packages",
   },
   {
     image: "/hero-ai-images/coffee_pouch_mockup.webp",
@@ -19,6 +20,7 @@ const slides = [
     subtext:
       "Elevate your coffee brand with our high-barrier aroma-locking coffee pouches, built to preserve freshness and lock in aroma.",
     badge: "Premium Coffee Pouches",
+    alt: "High-barrier custom printed flat-bottom coffee pouch with degassing valve by MF Packages",
   },
   {
     image: "/hero-ai-images/trans_backery_mockup.webp",
@@ -26,6 +28,7 @@ const slides = [
     subtext:
       "Keep your breads, cookies, and pastries oven-fresh and appetizing with our customized grease-resistant bakery packaging.",
     badge: "Fresh Bakery Packaging",
+    alt: "Grease-resistant side-gusseted bakery packaging pouch for bread and pastries by MF Packages",
   },
   {
     image: "/hero-ai-images/trans_aseptic_pouch.webp",
@@ -33,6 +36,7 @@ const slides = [
     subtext:
       "Ensure sterile and long shelf-life conditions for liquid and fresh food products with our advanced transparent aseptic packaging solutions.",
     badge: "Sterile Aseptic Packaging",
+    alt: "Sterile transparent aseptic liquid food packaging pouch with high-barrier film by MF Packages",
   },
   {
     image: "/hero-ai-images/pet-food-pouches-hero.webp",
@@ -40,6 +44,7 @@ const slides = [
     subtext:
       "Durable and 100% food-safe stand-up pouches designed to keep pet foods and treats fresh, secure, and nutrient-rich.",
     badge: "Food-Safe Pet Pouches",
+    alt: "Heavy-duty custom printed stand-up pet food and treat zipper pouch by MF Packages",
   },
   {
     image: "/hero-ai-images/trans.webp",
@@ -47,6 +52,7 @@ const slides = [
     subtext:
       "Showcase your product quality and build customer trust with our premium transparent and window-cut packaging solutions.",
     badge: "High-Visibility Window",
+    alt: "Transparent clear stand-up plastic zipper pouch for retail food display by MF Packages",
   },
 ];
 
@@ -149,10 +155,11 @@ export default function HeroSlideshow() {
             <div className="relative w-full max-w-[280px] sm:max-w-[380px] lg:max-w-[1200px] aspect-4/3">
               <Image
                 src={slides[currentSlide].image}
-                alt={`${slides[currentSlide].titlePart} Packaging`}
+                alt={slides[currentSlide].alt}
                 fill
                 className="object-contain drop-shadow-[0_24px_48px_rgba(40,30,42,0.15)]"
                 priority
+                fetchPriority="high"
               />
             </div>
           </motion.div>

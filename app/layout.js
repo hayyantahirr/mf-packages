@@ -22,8 +22,36 @@ const inter = Inter({
 
 export const metadata = {
   metadataBase: new URL("https://mfpackages.com"),
-  title: "MF Packages | Flexible Packaging",
-  description: "Custom flexible packaging solutions from MF Packages.",
+  title: {
+    default: "MF Packages | Flexible Packaging & Custom Pouches",
+    template: "%s | MF Packages",
+  },
+  description:
+    "Wholesale flexible packaging manufacturer supplying kraft stand-up zipper pouches, flat-bottom coffee bags, retort pouches & custom logo printing from 1,000 PCS MOQ. Shipping worldwide from Pakistan, China & USA.",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://mfpackages.com",
+    siteName: "MF Packages",
+    title: "MF Packages | Flexible Packaging & Custom Pouches",
+    description:
+      "Wholesale kraft paper stand-up zipper pouches, aluminum foil & coffee bags with custom Gravure and Screen printing from 1,000 PCS MOQ and no cylinder charges.",
+    images: [
+      {
+        url: "/home_banner.webp",
+        width: 1200,
+        height: 630,
+        alt: "MF Packages wholesale custom stand-up pouches and eco-friendly flexible packaging",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MF Packages | Flexible Packaging & Custom Pouches",
+    description:
+      "Wholesale kraft stand-up zipper pouches, flat-bottom coffee bags & custom logo printing from 1,000 PCS MOQ with global shipping.",
+    images: ["/home_banner.webp"],
+  },
 };
 
 export default function RootLayout({ children }) {

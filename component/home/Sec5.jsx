@@ -14,9 +14,9 @@ const Sec5 = () => {
             <div className="hidden sm:block absolute inset-0">
               <Image
                 src="/print-banner.svg"
-                alt="Premium Printing Banner"
+                alt=""
+                aria-hidden="true"
                 fill
-                priority
                 className="object-cover object-center"
               />
             </div>
@@ -24,9 +24,9 @@ const Sec5 = () => {
             <div className="block sm:hidden absolute inset-0">
               <Image
                 src="/printing-mobile-view.svg"
-                alt="Premium Printing Banner Mobile"
+                alt=""
+                aria-hidden="true"
                 fill
-                priority
                 className="object-cover object-center"
               />
             </div>

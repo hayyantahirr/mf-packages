@@ -33,25 +33,70 @@ export async function generateMetadata({ params }) {
 
   let displayName = decodedParam.replace(/-/g, " ");
   let variationCount = 0;
+  let ogImage = "/home_banner.webp";
+  let summaryDesc = "";
 
   try {
     const variations = await getProductVariations(decodedParam);
     if (variations.length > 0) {
-      displayName = variations[0].name;
+      const main =
+        variations.find((v) => v.genImage && v.genDescription) ||
+        variations.find((v) => v.genImage) ||
+        variations.find((v) => v.mainImage) ||
+        variations[0];
+      displayName = main.name || variations[0].name;
       variationCount = variations.length;
+      const rawImg = main.genImage || main.mainImage;
+      if (rawImg) {
+        ogImage = getOptimizedImageUrl(rawImg, { width: 1200 });
+      }
+      if (main.genDescription) {
+        summaryDesc = main.genDescription.trim();
+      }
     }
   } catch (err) {
     console.error("Error generating collection metadata:", err);
   }
 
+  // Keep titles crisp and query-first (template appends " | MF Packages")
+  const title =
+    displayName.length > 36
+      ? `${displayName} — Wholesale`
+      : `${displayName} — Wholesale & Custom Print`;
+
+  const description =
+    variationCount > 0
+      ? `Order ${displayName} in ${variationCount} wholesale ${variationCount === 1 ? "size" : "sizes"} with tiered pricing & custom logo printing from 1,000 PCS MOQ. No cylinder charges, global shipping.`
+      : summaryDesc ||
+        `Explore wholesale sizes and custom printing options for ${displayName} from MF Packages.`;
+
+  const fullTitle = `${title} | MF Packages`;
+
   return {
-    title: `${displayName} | Wholesale Sizes & Custom Printing | MF Packages`,
-    description:
-      variationCount > 0
-        ? `Compare ${variationCount} sizes of ${displayName} with wholesale tiered pricing and custom Gravure or Screen printing from 1,000 PCS MOQ.`
-        : `Explore wholesale sizes and custom printing options for ${displayName} from MF Packages.`,
+    title,
+    description,
     alternates: {
       canonical: `/shop/${slug}`,
+    },
+    openGraph: {
+      type: "website",
+      url: `https://mfpackages.com/shop/${slug}`,
+      title: fullTitle,
+      description,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: `${displayName} wholesale flexible packaging by MF Packages`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [ogImage],
     },
   };
 }
@@ -192,9 +237,11 @@ export default async function ProductVariationsPage({ params }) {
               <div className="relative hidden md:block w-full md:w-90 h-fit rounded-4xl overflow-hidden shadow-2xl group/main shrink-0">
                 <Image
                   src={getOptimizedImageUrl(mainProduct.genImage, { width: 800 })}
-                  alt={productName}
+                  alt={`${productName} wholesale custom printed flexible packaging`}
                   width={400}
                   height={400}
+                  priority
+                  fetchPriority="high"
                   className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-brand-dark/10 to-transparent pointer-events-none"></div>
@@ -251,7 +298,7 @@ export default async function ProductVariationsPage({ params }) {
                           mainProduct.mainImage ||
                           "/carousel/brown-kraft-flat-bottom.webp",
                       )}
-                      alt={`${productName} - ${v.size}`}
+                      alt={`${productName} ${v.size} CM wholesale packaging pouch`}
                       fill
                       className="object-cover transition-transform duration-1000"
                     />
@@ -369,7 +416,7 @@ export default async function ProductVariationsPage({ params }) {
                     <div className="relative h-48 bg-brand-section overflow-hidden">
                       <Image
                         src={relImg}
-                        alt={rel.displayName}
+                        alt={`${rel.displayName} wholesale flexible packaging`}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />

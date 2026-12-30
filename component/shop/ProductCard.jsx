@@ -59,7 +59,7 @@ const ProductCard = ({ product }) => {
         <div className="relative h-72 w-full overflow-hidden bg-brand-section">
           <Image
             src={displayImage}
-            alt={product.name}
+            alt={`${product.name} wholesale flexible packaging by MF Packages`}
             fill
             className="object-cover transition-transform duration-1000"
           />
@@ -100,7 +100,7 @@ const ProductCard = ({ product }) => {
                 >
                   <Image
                     src={getOptimizedImageUrl(img, { width: 100 })}
-                    alt={`${product.name} view ${idx + 1}`}
+                    alt={`${product.name} detail view ${idx + 1}`}
                     fill
                     className="object-cover"
                   />

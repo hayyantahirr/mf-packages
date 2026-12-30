@@ -12,11 +12,39 @@ export async function generateMetadata({ params }) {
   try {
     const blog = await getBlogById(id);
     if (blog) {
+      const description =
+        (blog.excerpt && blog.excerpt.trim()) ||
+        `Read "${blog.title}" on the MF Packages flexible packaging & sustainability blog.`;
+      const ogImage = blog.image
+        ? getOptimizedImageUrl(blog.image, { width: 1200 })
+        : "/about/eco_packaging.webp";
+
       return {
-        title: `${blog.title} | MF Packages Blog`,
-        description: "Read this packaging article from MF Packages.",
+        title: blog.title,
+        description,
         alternates: {
           canonical: `/blogs/${encodeURIComponent(id)}`,
+        },
+        openGraph: {
+          type: "article",
+          url: `https://mfpackages.com/blogs/${encodeURIComponent(id)}`,
+          title: `${blog.title} | MF Packages`,
+          description,
+          ...(blog.date ? { publishedTime: blog.date } : {}),
+          images: [
+            {
+              url: ogImage,
+              width: 1200,
+              height: 630,
+              alt: `${blog.title} — MF Packages Packaging Guide`,
+            },
+          ],
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: `${blog.title} | MF Packages`,
+          description,
+          images: [ogImage],
         },
       };
     }
@@ -24,8 +52,9 @@ export async function generateMetadata({ params }) {
     console.error("Error generating blog metadata:", err);
   }
   return {
-    title: "Blog Post | MF Packages",
-    description: "Read the latest packaging article from MF Packages.",
+    title: "Packaging Article",
+    description:
+      "Read flexible packaging and sustainability insights from MF Packages.",
   };
 }
 
@@ -78,10 +107,11 @@ export default async function BlogPage({ params }) {
           src={getOptimizedImageUrl(
             blog.image || "/carousel/brown-kraft-flat-bottom.webp"
           )}
-          alt={blog.title}
+          alt={`${blog.title} — MF Packages flexible packaging article cover`}
           fill
           className="object-cover"
           priority
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent"></div>
 

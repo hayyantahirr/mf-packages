@@ -40,13 +40,40 @@ export async function generateMetadata({ params }) {
     if (product) {
       const cleanName = product.name || decodeURIComponent(rawParam).trim();
       const canonicalSlug = product.slug || fallbackSlug;
+      const sizeLabel = product.size ? `${product.size} CM` : "";
+      const title = sizeLabel ? `${cleanName} (${sizeLabel})` : cleanName;
+      const description = `Wholesale tiered pricing, barrier material specs & custom logo printing for ${cleanName}${sizeLabel ? ` (${sizeLabel})` : ""} from 50 PCS in stock or 1,000 PCS printed.`;
+      const ogImage = product.mainImage
+        ? getOptimizedImageUrl(product.mainImage, { width: 1200 })
+        : "/home_banner.webp";
+
       return {
-        title: `${cleanName} (${product.size || ""} CM) | MF Packages`,
-        description: `Wholesale pricing, material structure, and custom printing specifications for ${cleanName} (${product.size || ""} CM) from MF Packages.`,
+        title,
+        description,
         // Canonicalize size variations to their parent collection page to
         // consolidate ranking signals and eliminate variation cannibalization.
         alternates: {
           canonical: `/shop/${canonicalSlug}`,
+        },
+        openGraph: {
+          type: "website",
+          url: `https://mfpackages.com/shop/${canonicalSlug}`,
+          title: `${title} | MF Packages`,
+          description,
+          images: [
+            {
+              url: ogImage,
+              width: 1200,
+              height: 630,
+              alt: `${cleanName}${sizeLabel ? ` ${sizeLabel}` : ""} packaging pouch by MF Packages`,
+            },
+          ],
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: `${title} | MF Packages`,
+          description,
+          images: [ogImage],
         },
       };
     }
@@ -55,9 +82,9 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: "Packaging Product Details | MF Packages",
+    title: "Packaging Product Details",
     description:
-      "Explore custom printed flexible packaging product specifications and pricing.",
+      "Explore custom printed flexible packaging product specifications and wholesale pricing from MF Packages.",
   };
 }
 
@@ -549,7 +576,7 @@ export default async function SingleProductPage({ params }) {
                     <div className="relative h-44 bg-brand-section overflow-hidden">
                       <Image
                         src={relImg}
-                        alt={rel.displayName}
+                        alt={`${rel.displayName} wholesale flexible packaging`}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />

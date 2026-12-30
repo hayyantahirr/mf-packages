@@ -74,7 +74,7 @@ export default function ProductImageGallery({ images, productName }) {
               >
                 <Image
                   src={getOptimizedImageUrl(img, { width: 200 })}
-                  alt={`${productName} thumbnail ${idx + 1}`}
+                  alt={`${productName} packaging angle ${idx + 1}`}
                   fill
                   className="object-cover"
                 />
@@ -100,8 +100,10 @@ export default function ProductImageGallery({ images, productName }) {
       >
         <Image
           src={getOptimizedImageUrl(activeImage || "/carousel/brown-kraft-flat-bottom.webp", { width: 1000 })}
-          alt={productName}
+          alt={`${productName} wholesale custom printed flexible packaging`}
           fill
+          priority
+          fetchPriority="high"
           className="object-contain transition-opacity duration-300"
         />
 

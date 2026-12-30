@@ -4,10 +4,33 @@ import Link from "next/link";
 import { getAllProductCollections } from "@/api/products";
 
 export const metadata = {
-  title: "Shop Packaging | Certified Kraft Pouches & Custom Bags",
-  description: "Browse our catalog of food-safe, certified, and eco-friendly flexible packaging solutions. Find kraft standup pouches, flat bottom, spout, and retort bags.",
+  title: "Wholesale Stand-Up Pouches & Packaging Catalog",
+  description:
+    "Shop wholesale kraft paper stand-up zipper pouches, flat-bottom coffee bags, aluminum foil, retort & spout pouches. Order from 50 PCS in stock or 1,000 PCS custom printed.",
   alternates: {
     canonical: "/shop",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://mfpackages.com/shop",
+    title: "Wholesale Stand-Up Pouches & Packaging Catalog | MF Packages",
+    description:
+      "Browse FDA & FSC certified kraft stand-up pouches, flat-bottom coffee bags, aluminum foil, spout & retort pouches with wholesale tiered pricing.",
+    images: [
+      {
+        url: "/categories_banner.webp",
+        width: 1200,
+        height: 630,
+        alt: "MF Packages wholesale stand-up pouch and flexible packaging categories",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Wholesale Stand-Up Pouches & Packaging Catalog | MF Packages",
+    description:
+      "Browse wholesale kraft stand-up pouches, coffee bags, aluminum foil, retort & spout pouches with tiered pricing.",
+    images: ["/categories_banner.webp"],
   },
 };
 import {
@@ -158,9 +181,9 @@ export default async function ShopPage({ searchParams }) {
                   {activeCategory}
                 </span>
               </div>
-              <h2 className="text-4xl md:text-6xl font-black text-brand-text tracking-tight">
+              <h1 className="text-4xl md:text-6xl font-black text-brand-text tracking-tight">
                 {activeCategory}
-              </h2>
+              </h1>
             </div>
           </div>
         )}
@@ -184,7 +207,7 @@ export default async function ShopPage({ searchParams }) {
               >
                 <Image
                   src={cat.image}
-                  alt={cat.name}
+                  alt={`${cat.name} wholesale flexible packaging by MF Packages`}
                   fill
                   className="object-cover transition-transform duration-1000"
                 />

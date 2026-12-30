@@ -87,16 +87,47 @@ export async function generateMetadata({ params }) {
   const methodData = printingMethods.find((m) => m.id === method);
   if (!methodData) {
     return {
-      title: "Printing Samples",
-      description: "View real production samples of our custom printing capabilities.",
+      title: "Custom Packaging Printing Samples",
+      description:
+        "View real production samples of our custom flexible packaging printing capabilities.",
     };
   }
 
+  const registryKey = method === "screen" ? "screen_printing" : method;
+  const folderImages = samplesRegistry[registryKey] || [];
+  const sampleImage =
+    folderImages[0] ||
+    allSamples.find((s) => s.method === methodData.samplesKey)?.image ||
+    "/printing-engineer.webp";
+
+  const title = `${methodData.title} Samples — MOQ & Lead Time`;
+  const description = `Explore real ${methodData.title} pouch samples from MF Packages. MOQ: ${methodData.minQty}, lead time: ${methodData.timeline}. Custom logo printing with worldwide delivery.`;
+
   return {
-    title: `${methodData.title} Samples | MF Packages`,
-    description: `View ${methodData.title} printing samples from MF Packages.`,
+    title,
+    description,
     alternates: {
       canonical: `/printing/${encodeURIComponent(methodData.id)}`,
+    },
+    openGraph: {
+      type: "website",
+      url: `https://mfpackages.com/printing/${encodeURIComponent(methodData.id)}`,
+      title: `${title} | MF Packages`,
+      description,
+      images: [
+        {
+          url: sampleImage,
+          width: 1200,
+          height: 630,
+          alt: `${methodData.title} custom flexible packaging pouch sample by MF Packages`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | MF Packages`,
+      description,
+      images: [sampleImage],
     },
   };
 }
@@ -113,8 +144,8 @@ export default async function SamplesPage({ params }) {
   const images = folderImages.length > 0
     ? folderImages.map((src, idx) => ({
         src,
-        label: `${methodData.title} Sample ${idx + 1}`,
-        desc: "High-quality production print",
+        label: `${methodData.title} Custom Pouch Sample ${idx + 1}`,
+        desc: `Production-grade ${methodData.title.toLowerCase()} finish on flexible packaging`,
       }))
     : allSamples
         .filter((s) => s.method === methodData.samplesKey)
