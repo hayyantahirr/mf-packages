@@ -14,6 +14,9 @@ export async function generateMetadata({ params }) {
       return {
         title: `${blog.title} | MF Packages Blog`,
         description: "Read this packaging article from MF Packages.",
+        alternates: {
+          canonical: `/blogs/${encodeURIComponent(id)}`,
+        },
       };
     }
   } catch (err) {

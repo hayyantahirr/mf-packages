@@ -6,13 +6,19 @@ import { calculateTieredPrice } from "@/config/utils/pricing";
 import { getOptimizedImageUrl } from "@/config/utils/imageUtils";
 
 export async function generateMetadata({ params }) {
-  const { productName, productId } = await params;
+  const { productName: rawProductName, productId } = await params;
   try {
     const product = await getProductById(productId);
     if (product) {
+      const cleanName = (
+        product.name || decodeURIComponent(rawProductName)
+      ).trim();
       return {
-        title: `${product.name} (${product.size || ""}) | Custom Printed Pouches`,
-        description: `View ${product.name} packaging details and available options.`,
+        title: `${cleanName} (${product.size || ""}) | Custom Printed Pouches`,
+        description: `View ${cleanName} packaging details and available options.`,
+        alternates: {
+          canonical: `/shop/${encodeURIComponent(cleanName)}/${encodeURIComponent(productId)}`,
+        },
       };
     }
   } catch (err) {
@@ -171,7 +177,7 @@ function TechnicalSpecs({ product }) {
 
 export default async function SingleProductPage({ params }) {
   const { productName: rawProductName, productId } = await params;
-  const productName = decodeURIComponent(rawProductName);
+  const productName = decodeURIComponent(rawProductName).trim();
 
   let product = null;
   let error = null;

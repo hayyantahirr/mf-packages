@@ -52,7 +52,7 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <Link href={`/shop/${encodeURIComponent(product.name)}`}>
+    <Link href={`/shop/${encodeURIComponent((product.name || "").trim())}`}>
       <div className="group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-[0_20px_50px_rgba(26,26,27,0.1)] transition-all duration-500 border border-brand-section hover:border-brand-orange/20 flex flex-col h-full hover:-translate-y-3">
         {/* Thumbnail Container */}
         <div className="relative h-72 w-full overflow-hidden bg-brand-section">

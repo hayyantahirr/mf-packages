@@ -94,6 +94,9 @@ export async function generateMetadata({ params }) {
   return {
     title: `${methodData.title} Samples | MF Packages`,
     description: `View ${methodData.title} printing samples from MF Packages.`,
+    alternates: {
+      canonical: `/printing/${encodeURIComponent(methodData.id)}`,
+    },
   };
 }
 

@@ -17,16 +17,19 @@ import { getOptimizedImageUrl } from "@/config/utils/imageUtils";
 
 export async function generateMetadata({ params }) {
   const { productName: rawProductName } = await params;
-  const productName = decodeURIComponent(rawProductName);
+  const productName = decodeURIComponent(rawProductName).trim();
   return {
     title: `${productName} Variations | Custom Printed Packaging`,
     description: `Explore packaging options for ${productName}.`,
+    alternates: {
+      canonical: `/shop/${encodeURIComponent(productName)}`,
+    },
   };
 }
 
 export default async function ProductVariationsPage({ params }) {
   const { productName: rawProductName } = await params;
-  const productName = decodeURIComponent(rawProductName);
+  const productName = decodeURIComponent(rawProductName).trim();
 
   let variations = [];
   let error = null;

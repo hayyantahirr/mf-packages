@@ -6,6 +6,9 @@ import { getProducts } from "@/api/products";
 export const metadata = {
   title: "Shop Packaging | Certified Kraft Pouches & Custom Bags",
   description: "Browse our catalog of food-safe, certified, and eco-friendly flexible packaging solutions. Find kraft standup pouches, flat bottom, spout, and retort bags.",
+  alternates: {
+    canonical: "/shop",
+  },
 };
 import {
   ArrowLeft,
@@ -94,7 +97,8 @@ export default async function ShopPage({ searchParams }) {
   }
 
   const groupedProducts = products.reduce((acc, product) => {
-    const { name } = product;
+    const cleanName = typeof product.name === "string" ? product.name.trim() : "";
+    if (!cleanName) return acc;
 
     // Calculate actual min and max for this specific variation across all tiered quantities
     const possibleQuantities =
@@ -114,23 +118,25 @@ export default async function ShopPage({ searchParams }) {
     const itemMin = Math.min(...itemPrices);
     const itemMax = Math.max(...itemPrices);
 
-    if (!acc[name]) {
-      acc[name] = {
+    if (!acc[cleanName]) {
+      acc[cleanName] = {
         ...product,
+        name: cleanName,
         variations: [],
         minPrice: itemMin,
         maxPrice: itemMax,
       };
     }
 
-    acc[name].variations.push({
+    acc[cleanName].variations.push({
       ...product,
+      name: cleanName,
       itemMin,
       itemMax,
     });
 
-    acc[name].minPrice = Math.min(acc[name].minPrice, itemMin);
-    acc[name].maxPrice = Math.max(acc[name].maxPrice, itemMax);
+    acc[cleanName].minPrice = Math.min(acc[cleanName].minPrice, itemMin);
+    acc[cleanName].maxPrice = Math.max(acc[cleanName].maxPrice, itemMax);
 
     return acc;
   }, {});

@@ -21,6 +21,7 @@ const inter = Inter({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://mfpackages.com"),
   title: "MF Packages | Flexible Packaging",
   description: "Custom flexible packaging solutions from MF Packages.",
 };

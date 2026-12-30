@@ -9,6 +9,12 @@ import Sec4 from "@/component/home/Sec4";
 import Sec5 from "@/component/home/Sec5";
 import React from "react";
 
+export const metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
 const page = () => {
   return (
     <>
