@@ -1,8 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import PrintingMethodsSection from "@/component/printing/PrintingMethodsSection";
+import Breadcrumbs from "@/component/Breadcrumbs";
 
 export const metadata = {
   title: "Printing Services | MF Packages",
@@ -40,12 +41,14 @@ export default function PrintingPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-white/50 text-xs font-bold uppercase tracking-widest mb-8">
-            <Link href="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-            <ChevronRight size={12} />
-            <span className="text-brand-orange">Printing</span>
+          <div className="mb-8">
+            <Breadcrumbs
+              dark
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Printing" },
+              ]}
+            />
           </div>
 
           {/* Badge */}

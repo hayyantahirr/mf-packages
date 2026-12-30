@@ -1,10 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronRight } from "lucide-react";
 import SamplesGallery from "@/component/printing/SamplesGallery";
 import samplesRegistry from "@/component/printing/samples-registry.json";
 import { printingMethods } from "@/component/printing/PrintingMethodsSection";
+import Breadcrumbs from "@/component/Breadcrumbs";
 
 const allSamples = [
   {
@@ -127,16 +128,14 @@ export default async function SamplesPage({ params }) {
     <main className="min-h-screen bg-brand-bg text-brand-dark pt-32 pb-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto animate-fade-in">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-brand-dark/50 text-xs font-black uppercase tracking-widest mb-8 select-none">
-          <Link href="/" className="hover:text-brand-dark transition-colors">
-            Home
-          </Link>
-          <ChevronRight size={12} />
-          <Link href="/printing" className="hover:text-brand-dark transition-colors">
-            Printing
-          </Link>
-          <ChevronRight size={12} />
-          <span className={methodData.accentColor}>{methodData.title} Samples</span>
+        <div className="mb-8">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Printing", href: "/printing" },
+              { label: `${methodData.title} Samples` },
+            ]}
+          />
         </div>
 
         {/* Header Section */}
@@ -222,6 +221,35 @@ export default async function SamplesPage({ params }) {
                   </div>
                 ))}
               </div>
+            </div>
+            {/* Other Printing Methods Cross-Links */}
+            <div className="bg-white rounded-3xl border border-gray-200/65 p-6 sm:p-8 shadow-sm space-y-4">
+              <h3 className="text-sm font-black text-brand-dark uppercase tracking-widest border-b border-gray-100 pb-4">
+                Other Printing Methods
+              </h3>
+              <ul className="space-y-2.5">
+                {printingMethods
+                  .filter((m) => m.id !== methodData.id)
+                  .map((other) => (
+                    <li key={other.id}>
+                      <Link
+                        href={`/printing/${other.id}`}
+                        className="flex items-center justify-between p-3 rounded-xl bg-brand-section/50 hover:bg-brand-orange/10 text-xs font-black text-brand-dark hover:text-brand-orange transition-colors"
+                      >
+                        <span>
+                          {other.icon} {other.title}
+                        </span>
+                        <ChevronRight size={14} />
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+              <Link
+                href="/shop"
+                className="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-dark text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-brand-orange transition-colors"
+              >
+                Browse Packaging Catalog
+              </Link>
             </div>
           </div>
         </div>

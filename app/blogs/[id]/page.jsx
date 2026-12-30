@@ -5,6 +5,7 @@ import { Calendar, Clock, ArrowLeft, Leaf, Recycle, Globe } from "lucide-react";
 import { getBlogById } from "@/api/blogs";
 import { notFound } from "next/navigation";
 import { getOptimizedImageUrl } from "@/config/utils/imageUtils";
+import Breadcrumbs from "@/component/Breadcrumbs";
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
@@ -98,6 +99,14 @@ export default async function BlogPage({ params }) {
         {/* Blog Header Info */}
         <div className="absolute bottom-12 left-0 w-full px-8">
           <div className="max-w-4xl mx-auto space-y-6">
+            <Breadcrumbs
+              dark
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Blog", href: "/blogs" },
+                { label: blog.title },
+              ]}
+            />
             <div
               className={`inline-flex items-center space-x-2 bg-linear-to-r ${colorClass} text-white px-6 py-2 rounded-full text-sm font-bold shadow-xl`}
             >
@@ -152,13 +161,27 @@ export default async function BlogPage({ params }) {
               </p>
             </div>
           </div>
-          <Link
-            href="/blogs"
-            className="text-green-600 font-bold hover:text-green-700 transition-colors flex items-center space-x-1"
-          >
-            <span>Explore more insights</span>
-            <ArrowLeft className="w-4 h-4 rotate-180" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/shop"
+              className="px-5 py-2.5 bg-brand-dark text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-brand-orange transition-colors"
+            >
+              Browse Packaging Catalog
+            </Link>
+            <Link
+              href="/printing"
+              className="px-5 py-2.5 border border-brand-dark/20 text-brand-dark text-xs font-bold uppercase tracking-wider rounded-xl hover:border-brand-orange hover:text-brand-orange transition-colors"
+            >
+              Custom Printing
+            </Link>
+            <Link
+              href="/blogs"
+              className="text-green-600 font-bold hover:text-green-700 transition-colors flex items-center space-x-1"
+            >
+              <span>Explore more insights</span>
+              <ArrowLeft className="w-4 h-4 rotate-180" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

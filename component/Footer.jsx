@@ -95,11 +95,11 @@ const Footer = () => {
             <ul className="space-y-3">
               {[
                 { name: "Home", href: "/" },
+                { name: "Shop Packaging", href: "/shop" },
+                { name: "Printing Services", href: "/printing" },
+                { name: "Packaging Blog", href: "/blogs" },
                 { name: "About Us", href: "/about" },
-                { name: "Our Products", href: "/shop" },
-                { name: "Certifications", href: "/#certifications" },
-                { name: "Our Team", href: "/#team" },
-                { name: "Contact", href: "/contact" },
+                { name: "Contact Us", href: "/contact" },
               ].map((link, index) => (
                 <li key={index}>
                   <Link

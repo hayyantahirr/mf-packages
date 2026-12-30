@@ -335,10 +335,23 @@ export default async function AboutPage() {
             sustainable, high-quality solutions.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/contact">
-              <button className="px-8 py-3 bg-brand-orange hover:bg-brand-orange/90 text-white font-bold rounded-xl transition-all hover:scale-105 shadow-lg shadow-brand-orange/20">
-                Reach us Now !
-              </button>
+            <Link
+              href="/contact"
+              className="px-8 py-3 bg-brand-orange hover:bg-brand-orange/90 text-white font-bold rounded-xl transition-all hover:scale-105 shadow-lg shadow-brand-orange/20"
+            >
+              Reach us Now !
+            </Link>
+            <Link
+              href="/shop"
+              className="px-8 py-3 bg-brand-dark hover:bg-brand-dark/90 text-white font-bold rounded-xl transition-all hover:scale-105 shadow-lg"
+            >
+              Browse Packaging Catalog
+            </Link>
+            <Link
+              href="/printing"
+              className="px-8 py-3 border border-brand-dark/20 hover:border-brand-orange text-brand-dark hover:text-brand-orange font-bold rounded-xl transition-all"
+            >
+              Custom Printing Services
             </Link>
           </div>
         </div>

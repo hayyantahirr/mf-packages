@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { getProducts } from "@/api/products";
+import { getAllProductCollections } from "@/api/products";
 
 export const metadata = {
   title: "Shop Packaging | Certified Kraft Pouches & Custom Bags",
@@ -20,7 +20,6 @@ import {
   Home,
 } from "lucide-react";
 import ProductCard from "@/component/shop/ProductCard";
-import { calculateTieredPrice } from "@/config/utils/pricing";
 
 const categories = [
   {
@@ -86,62 +85,15 @@ export default async function ShopPage({ searchParams }) {
   const resolvedParams = await searchParams;
   const activeCategory = resolvedParams.category || null;
 
-  let products = [];
+  let collections = [];
   let error = null;
 
   try {
-    products = await getProducts();
+    collections = await getAllProductCollections();
   } catch (err) {
     console.error("Error fetching products:", err);
     error = "Unable to connect to inventory. Please refresh the page.";
   }
-
-  const groupedProducts = products.reduce((acc, product) => {
-    const cleanName = typeof product.name === "string" ? product.name.trim() : "";
-    if (!cleanName) return acc;
-
-    // Calculate actual min and max for this specific variation across all tiered quantities
-    const possibleQuantities =
-      product.useTieredPricing &&
-      product.tieredPrices &&
-      Object.keys(product.tieredPrices).length > 0
-        ? Object.keys(product.tieredPrices).map(Number)
-        : [50, 100, 500, 1000];
-    const itemPrices = possibleQuantities.map((qty) =>
-      calculateTieredPrice(
-        qty,
-        product.price,
-        product.useTieredPricing,
-        product.tieredPrices,
-      ),
-    );
-    const itemMin = Math.min(...itemPrices);
-    const itemMax = Math.max(...itemPrices);
-
-    if (!acc[cleanName]) {
-      acc[cleanName] = {
-        ...product,
-        name: cleanName,
-        variations: [],
-        minPrice: itemMin,
-        maxPrice: itemMax,
-      };
-    }
-
-    acc[cleanName].variations.push({
-      ...product,
-      name: cleanName,
-      itemMin,
-      itemMax,
-    });
-
-    acc[cleanName].minPrice = Math.min(acc[cleanName].minPrice, itemMin);
-    acc[cleanName].maxPrice = Math.max(acc[cleanName].maxPrice, itemMax);
-
-    return acc;
-  }, {});
-
-  const collections = Object.values(groupedProducts);
 
   const filteredCollections = activeCategory
     ? collections.filter((c) => c.category === activeCategory)

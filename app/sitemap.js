@@ -1,10 +1,10 @@
-import { getProducts } from "@/api/products";
+import { getAllProductCollections } from "@/api/products";
 import { getBlogs } from "@/api/blogs";
 
 const BASE_URL = "https://mfpackages.com";
 const PRINTING_METHOD_IDS = ["gravure", "screen", "offset", "single-pass"];
 
-export const revalidate = 36000; // Revalidate sitemap every hour
+export const revalidate = 3600; // Revalidate sitemap every hour
 
 function toValidDate(value, fallback) {
   if (!value) return fallback;
@@ -57,53 +57,24 @@ export default async function sitemap() {
     });
   }
 
-  // 3. Dynamic product collection & variation routes (paginated via getProducts)
+  // 3. Canonical product collection routes (/shop/[clean-hyphenated-slug])
+  // Individual size variation URLs (/shop/[slug]/[id]) canonicalize to their parent
+  // collection to prevent keyword cannibalization and are intentionally omitted here.
   try {
-    const products = await getProducts();
-    const productCollections = new Map();
+    const collections = await getAllProductCollections();
 
-    for (const product of products) {
-      const cleanName =
-        typeof product.name === "string" ? product.name.trim() : "";
-      if (!cleanName) continue;
+    for (const collection of collections) {
+      if (!collection.slug) continue;
 
-      const productDate = toValidDate(
-        product.updatedAt || product.createdAt,
-        now,
-      );
-
-      const existingDate = productCollections.get(cleanName);
-      if (!existingDate || productDate > existingDate) {
-        productCollections.set(cleanName, productDate);
-      }
-    }
-
-    // Add deduplicated product collection pages (/shop/[productName])
-    for (const [cleanName, lastModified] of productCollections.entries()) {
       addEntry({
-        url: `${BASE_URL}/shop/${encodeURIComponent(cleanName)}`,
-        lastModified,
+        url: `${BASE_URL}/shop/${collection.slug}`,
+        lastModified: toValidDate(collection.lastModified, now),
         changeFrequency: "weekly",
         priority: 0.8,
       });
     }
-
-    // Add individual product variation pages (/shop/[productName]/[productId])
-    for (const product of products) {
-      const cleanName =
-        typeof product.name === "string" ? product.name.trim() : "";
-      const cleanId = typeof product.id === "string" ? product.id.trim() : "";
-      if (!cleanName || !cleanId) continue;
-
-      addEntry({
-        url: `${BASE_URL}/shop/${encodeURIComponent(cleanName)}/${encodeURIComponent(cleanId)}`,
-        lastModified: toValidDate(product.updatedAt || product.createdAt, now),
-        changeFrequency: "weekly",
-        priority: 0.7,
-      });
-    }
   } catch (err) {
-    console.error("Error fetching products for sitemap:", err);
+    console.error("Error fetching product collections for sitemap:", err);
   }
 
   // 4. Dynamic blog post routes (/blogs/[id])
