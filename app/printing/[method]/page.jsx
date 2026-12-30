@@ -87,18 +87,13 @@ export async function generateMetadata({ params }) {
   if (!methodData) {
     return {
       title: "Printing Samples",
-      alternates: {
-        canonical: `/printing/${method}`,
-      },
+      description: "View real production samples of our custom printing capabilities.",
     };
   }
 
   return {
     title: `${methodData.title} Samples | MF Packages`,
-    description: `View real production samples of our ${methodData.title} capabilities. High-definition images of custom printed bags, pouches, and specialty packaging.`,
-    alternates: {
-      canonical: `/printing/${method}`,
-    },
+    description: `View ${methodData.title} printing samples from MF Packages.`,
   };
 }
 

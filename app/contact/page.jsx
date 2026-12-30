@@ -13,6 +13,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { submitContactForm } from "@/api/contacts";
+import { trackGenerateLead } from "@/config/utils/analytics";
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -37,6 +38,7 @@ const ContactPage = () => {
     try {
       const docRef = await submitContactForm(formData);
       console.log("Document written with ID: ", docRef.id);
+      trackGenerateLead({ subject: formData.subject || "Quote Request" });
       setStatus("success");
       setFormData({
         name: "",

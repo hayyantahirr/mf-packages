@@ -16,6 +16,7 @@ import {
 import Image from "next/image";
 import { convertPrice, formatPrice } from "@/config/utils/currencyUtils";
 import { getOptimizedImageUrl } from "@/config/utils/imageUtils";
+import { trackPurchase } from "@/config/utils/analytics";
 
 /**
  * MF-Packages Checkout Page
@@ -122,6 +123,14 @@ export default function CheckoutPage() {
 
       // Writing to Firestore 'orders' collection via API layer
       await createOrder(orderData);
+
+      trackPurchase({
+        transactionId: orderId,
+        items: orderData.items,
+        totalValue: grandTotal,
+        shipping: shippingFee,
+        currency: selectedCurrency,
+      });
 
       // POST-ORDER ACTIONS:
       // Reset the Redux cart persistence state

@@ -18,6 +18,7 @@ import {
   currencies,
 } from "@/config/utils/currencyUtils";
 import { calculateTieredPrice } from "@/config/utils/pricing";
+import { trackAddToCart } from "@/config/utils/analytics";
 import { useState } from "react";
 import ProductTechnicalSpecs from "./ProductTechnicalSpecs";
 import Link from "next/link";
@@ -84,6 +85,15 @@ export default function ProductPricingSection({
         mainImage: mainImage || "/placeholder.png",
       }),
     );
+
+    trackAddToCart({
+      id,
+      name,
+      size: size || "Standard",
+      quantity,
+      unitPrice: convertedPrice,
+      currency: selectedCurrency,
+    });
   };
 
   return (

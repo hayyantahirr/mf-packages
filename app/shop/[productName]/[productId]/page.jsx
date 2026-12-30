@@ -12,10 +12,7 @@ export async function generateMetadata({ params }) {
     if (product) {
       return {
         title: `${product.name} (${product.size || ""}) | Custom Printed Pouches`,
-        description: `Buy custom printed ${product.name}. Size: ${product.size || "multiple sizes"}. Minimum Order Qty: ${product.moq || "low MOQ"}. Eco-friendly material structure: ${typeof product.materialStructure === "object" ? "multi-layered laminates" : product.materialStructure}. Get a free quote today.`,
-        alternates: {
-          canonical: `/shop/${productName}/${productId}`,
-        },
+        description: `View ${product.name} packaging details and available options.`,
       };
     }
   } catch (err) {
@@ -23,9 +20,7 @@ export async function generateMetadata({ params }) {
   }
   return {
     title: "Packaging Product Details | MF Packages",
-    alternates: {
-      canonical: `/shop/${productName}/${productId}`,
-    },
+    description: "Explore custom printed flexible packaging product specifications and pricing.",
   };
 }
 import {
@@ -270,41 +265,8 @@ export default async function SingleProductPage({ params }) {
     .filter(Boolean)
     .map((img) => getOptimizedImageUrl(img));
 
-  // Construct JSON-LD Structured Data
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: `${productName} (${product.size || "Standard"})`,
-    image: allImages.map((img) =>
-      img.startsWith("http") ? img : `https://mfpackages.com${img}`,
-    ),
-    description: `Buy custom printed ${product.name || productName}. Size: ${product.size || "multiple sizes"}. Minimum Order Qty: ${product.moq || "low MOQ"}. Eco-friendly material structure: ${typeof product.materialStructure === "object" ? "multi-layered laminates" : product.materialStructure}. Get a free quote today.`,
-    sku: product.id,
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "PKR",
-      lowPrice: product.minPrice.toString(),
-      highPrice: product.maxPrice.toString(),
-      offerCount: product.variationsCount.toString(),
-      priceValidUntil: "2027-12-31",
-      availability: product.inStock
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-      url: `https://mfpackages.com/shop/${rawProductName}/${product.id}`,
-    },
-    brand: {
-      "@type": "Brand",
-      name: "MF Packages",
-    },
-  };
-
   return (
     <div className="min-h-screen bg-brand-bg py-16 px-4 sm:px-6 lg:px-8 pt-32">
-      {/* Dynamic JSON-LD Product Schema for GSC SEO compliance */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Navigation */}
         <Link
