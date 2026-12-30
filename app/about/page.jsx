@@ -12,6 +12,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import FAQs from "@/component/FAQs";
+import JsonLd from "@/component/JsonLd";
+import { faqData } from "@/config/data/faqs";
+import { buildFaqSchema } from "@/config/utils/schema";
 
 export const metadata = {
   title: {
@@ -52,8 +55,11 @@ export const metadata = {
  * Highlighting global presence, technical excellence, and sustainability.
  */
 export default async function AboutPage() {
+  const faqSchema = buildFaqSchema(faqData);
+
   return (
     <main className="min-h-screen text-brand-text bg-brand-bg selection:bg-brand-orange/30">
+      <JsonLd id="mf-about-faq-schema" data={faqSchema} />
       {/* 1. Hero Section: Company Identity & Global Presence */}
       <section className="relative pt-32 pb-16 px-5 overflow-hidden">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">

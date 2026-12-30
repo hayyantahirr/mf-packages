@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
+import JsonLd from "@/component/JsonLd";
+import { buildBreadcrumbSchema } from "@/config/utils/schema";
 
 /**
  * Semantic breadcrumb navigation component.
@@ -16,8 +18,12 @@ export default function Breadcrumbs({ items = [], dark = false }) {
   const sepColor = dark ? "text-white/25" : "text-brand-dark/20";
   const currentColor = dark ? "text-brand-orange" : "text-brand-orange";
 
+  const breadcrumbSchema = buildBreadcrumbSchema(items);
+
   return (
-    <nav aria-label="Breadcrumb" className="animate-fade-in">
+    <>
+      <JsonLd data={breadcrumbSchema} />
+      <nav aria-label="Breadcrumb" className="animate-fade-in">
       <ol className="flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-widest font-black">
         {items.map((item, idx) => {
           const isFirst = idx === 0;
@@ -56,7 +62,8 @@ export default function Breadcrumbs({ items = [], dark = false }) {
             </li>
           );
         })}
-      </ol>
-    </nav>
+        </ol>
+      </nav>
+    </>
   );
 }

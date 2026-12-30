@@ -37,12 +37,10 @@ import {
   ArrowLeft,
   LayoutGrid,
   ShoppingBag,
-  Loader2,
   ChevronRight,
-  Filter,
-  Home,
 } from "lucide-react";
 import ProductCard from "@/component/shop/ProductCard";
+import Breadcrumbs from "@/component/Breadcrumbs";
 
 const categories = [
   {
@@ -63,50 +61,15 @@ const categories = [
   { name: "Coffee filters", image: "/categories/coffee_filter.webp" },
 ];
 
-const Breadcrumbs = ({ activeCategory }) => (
-  <nav className="flex mb-6 animate-fade-in" aria-label="Breadcrumb">
-    <ol className="inline-flex items-center space-x-1 md:space-x-2">
-      <li className="inline-flex items-center">
-        <Link
-          href="/"
-          className="inline-flex items-center text-[10px] uppercase tracking-widest font-black text-brand-text/40 hover:text-brand-orange transition-colors gap-2"
-        >
-          <Home size={12} />
-          Home
-        </Link>
-      </li>
-      <li>
-        <div className="flex items-center">
-          <ChevronRight size={12} className="text-brand-text/10 mx-1" />
-          <Link
-            href="/shop"
-            className={`text-[10px] uppercase tracking-widest font-black transition-colors ${
-              !activeCategory
-                ? "text-brand-dark"
-                : "text-brand-text/40 hover:text-brand-orange"
-            }`}
-          >
-            Shop
-          </Link>
-        </div>
-      </li>
-      {activeCategory && (
-        <li aria-current="page">
-          <div className="flex items-center">
-            <ChevronRight size={12} className="text-brand-text/10 mx-1" />
-            <span className="text-[10px] uppercase tracking-widest font-black text-brand-orange truncate max-w-37.5 md:max-w-none">
-              {activeCategory}
-            </span>
-          </div>
-        </li>
-      )}
-    </ol>
-  </nav>
-);
-
 export default async function ShopPage({ searchParams }) {
   const resolvedParams = await searchParams;
   const activeCategory = resolvedParams.category || null;
+
+  const breadcrumbItems = [
+    { label: "Home", href: "/" },
+    { label: "Shop", href: "/shop" },
+    ...(activeCategory ? [{ label: activeCategory }] : []),
+  ];
 
   let collections = [];
   let error = null;
@@ -126,7 +89,7 @@ export default async function ShopPage({ searchParams }) {
     <div className="min-h-screen bg-brand-bg pt-32 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-10">
-          <Breadcrumbs activeCategory={activeCategory} />
+          <Breadcrumbs items={breadcrumbItems} />
         </div>
 
         {/* Conditional Header based on View */}

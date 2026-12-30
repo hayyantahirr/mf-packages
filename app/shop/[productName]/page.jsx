@@ -23,6 +23,8 @@ import {
   slugifyProductName,
 } from "@/config/utils/slugify";
 import Breadcrumbs from "@/component/Breadcrumbs";
+import JsonLd from "@/component/JsonLd";
+import { buildProductCollectionSchema } from "@/config/utils/schema";
 import SizeComparisonTable from "@/component/shop/SizeComparisonTable";
 import CompareSizesButton from "@/component/shop/CompareSizesButton";
 
@@ -178,8 +180,46 @@ export default async function ProductVariationsPage({ params }) {
     { label: productName },
   ];
 
+  // Null-safe pricing bounds across all size variations for AggregateOffer JSON-LD
+  let minPrice = Infinity;
+  let maxPrice = -Infinity;
+  for (const v of sortedVariations) {
+    const qtyList =
+      v.useTieredPricing &&
+      v.tieredPrices &&
+      Object.keys(v.tieredPrices).length > 0
+        ? Object.keys(v.tieredPrices).map(Number)
+        : [50, 100, 500, 1000];
+    for (const qty of qtyList) {
+      const p = Number(
+        calculateTieredPrice(qty, v.price, v.useTieredPricing, v.tieredPrices),
+      );
+      if (Number.isFinite(p) && p > 0) {
+        if (p < minPrice) minPrice = p;
+        if (p > maxPrice) maxPrice = p;
+      }
+    }
+  }
+
+  const productSchema = buildProductCollectionSchema({
+    name: productName,
+    slug,
+    description: mainProduct.genDescription,
+    category: mainProduct.category,
+    images: [
+      mainProduct.genImage,
+      mainProduct.mainImage,
+      ...sortedVariations.map((v) => v.mainImage),
+    ],
+    minPrice: Number.isFinite(minPrice) ? minPrice : null,
+    maxPrice: Number.isFinite(maxPrice) ? maxPrice : null,
+    offerCount: sortedVariations.length,
+    hasInStock: sortedVariations.some((v) => Boolean(v.inStock)),
+  });
+
   return (
     <div className="min-h-screen bg-brand-bg py-16 px-4 sm:px-6 lg:px-8 pt-32">
+      <JsonLd id="mf-product-collection-schema" data={productSchema} />
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Navigation & Header Section */}
         <div className="space-y-8 animate-fade-in">

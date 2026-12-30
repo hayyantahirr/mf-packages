@@ -6,6 +6,8 @@ import SamplesGallery from "@/component/printing/SamplesGallery";
 import samplesRegistry from "@/component/printing/samples-registry.json";
 import { printingMethods } from "@/component/printing/PrintingMethodsSection";
 import Breadcrumbs from "@/component/Breadcrumbs";
+import JsonLd from "@/component/JsonLd";
+import { buildPrintingServiceSchema } from "@/config/utils/schema";
 
 const allSamples = [
   {
@@ -155,8 +157,16 @@ export default async function SamplesPage({ params }) {
           desc: s.desc,
         }));
 
+  const serviceSchema = buildPrintingServiceSchema({
+    name: `${methodData.title} for Flexible Packaging`,
+    description: `${methodData.description} Minimum order quantity: ${methodData.minQty}. Production timeline: ${methodData.timeline}.`,
+    path: `/printing/${encodeURIComponent(methodData.id)}`,
+    image: images[0]?.src || "/printing-engineer.webp",
+  });
+
   return (
     <main className="min-h-screen bg-brand-bg text-brand-dark pt-32 pb-24 px-4 sm:px-6 lg:px-8">
+      <JsonLd id="mf-printing-method-schema" data={serviceSchema} />
       <div className="max-w-7xl mx-auto animate-fade-in">
         {/* Breadcrumb */}
         <div className="mb-8">

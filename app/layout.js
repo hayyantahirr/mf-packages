@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "@/component/Navbar";
 import Footer from "@/component/Footer";
 import ReduxProvider from "@/config/redux/ReduxProvider";
+import JsonLd from "@/component/JsonLd";
+import { buildSiteGraphSchema } from "@/config/utils/schema";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -58,12 +60,14 @@ export default function RootLayout({ children }) {
   const gaId =
     process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ||
     process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID;
+  const siteGraphSchema = buildSiteGraphSchema();
 
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} antialiased bg-brand-bg text-brand-text`}
       >
+        <JsonLd id="mf-site-schema" data={siteGraphSchema} />
         <ReduxProvider>
           <Navbar />
           {children}

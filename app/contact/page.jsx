@@ -261,7 +261,7 @@ const ContactPage = () => {
                 </a>
 
                 <a
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/MFPackages"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex flex-col items-center space-y-2 p-4 bg-brand-section hover:bg-brand-orange/10 rounded-xl transition-all duration-300 hover:scale-105 group"
@@ -273,7 +273,7 @@ const ContactPage = () => {
                 </a>
 
                 <a
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/mfpackages/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex flex-col items-center space-y-2 p-4 bg-brand-section hover:bg-brand-orange/10 rounded-xl transition-all duration-300 hover:scale-105 group"

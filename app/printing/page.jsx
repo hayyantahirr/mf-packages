@@ -4,6 +4,8 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import PrintingMethodsSection from "@/component/printing/PrintingMethodsSection";
 import Breadcrumbs from "@/component/Breadcrumbs";
+import JsonLd from "@/component/JsonLd";
+import { buildPrintingServiceSchema } from "@/config/utils/schema";
 
 export const metadata = {
   title: "Custom Pouch Printing — Gravure, Screen & Offset",
@@ -37,8 +39,17 @@ export const metadata = {
 };
 
 export default function PrintingPage() {
+  const serviceSchema = buildPrintingServiceSchema({
+    name: "Custom Flexible Packaging Printing Services",
+    description:
+      "Gravure, Screen, Offset, and Single Pass custom logo printing on stand-up pouches, kraft paper bags, coffee bags, and barrier packaging starting from 200 to 1,000 PCS MOQ.",
+    path: "/printing",
+    image: "/printing-engineer.webp",
+  });
+
   return (
     <main className="min-h-screen bg-brand-bg overflow-x-hidden">
+      <JsonLd id="mf-printing-service-schema" data={serviceSchema} />
       {/* ── HERO ────────────────────────────────────────────── */}
       <section className="relative pt-32 pb-24 md:pt-44 md:pb-32 overflow-hidden">
         {/* Background */}

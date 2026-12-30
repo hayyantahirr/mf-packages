@@ -14,6 +14,8 @@ import {
   slugifyProductName,
 } from "@/config/utils/slugify";
 import Breadcrumbs from "@/component/Breadcrumbs";
+import JsonLd from "@/component/JsonLd";
+import { buildProductVariationSchema } from "@/config/utils/schema";
 import {
   ArrowLeft,
   ArrowRight,
@@ -347,8 +349,23 @@ export default async function SingleProductPage({ params }) {
     { label: `${product.size} CM` },
   ];
 
+  const unitPrice = calculateTieredPrice(
+    1000,
+    product.price,
+    product.useTieredPricing,
+    product.tieredPrices,
+  );
+  const variationSchema = buildProductVariationSchema({
+    product,
+    name: productName,
+    slug: collectionSlug,
+    unitPrice: unitPrice || product.price,
+    images: [product.mainImage, ...(product.extraImages || [])],
+  });
+
   return (
     <div className="min-h-screen bg-brand-bg py-16 px-4 sm:px-6 lg:px-8 pt-32">
+      <JsonLd id="mf-product-variation-schema" data={variationSchema} />
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Breadcrumbs & Back Navigation */}
         <div className="space-y-6 animate-fade-in">

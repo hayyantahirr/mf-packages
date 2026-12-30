@@ -6,6 +6,8 @@ import { getBlogById } from "@/api/blogs";
 import { notFound } from "next/navigation";
 import { getOptimizedImageUrl } from "@/config/utils/imageUtils";
 import Breadcrumbs from "@/component/Breadcrumbs";
+import JsonLd from "@/component/JsonLd";
+import { buildBlogPostingSchema } from "@/config/utils/schema";
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
@@ -98,9 +100,11 @@ export default async function BlogPage({ params }) {
 
   const Icon = getCategoryIcon(blog.category);
   const colorClass = getCategoryColor(blog.category);
+  const blogSchema = buildBlogPostingSchema({ blog, id });
 
   return (
     <div className="min-h-screen bg-linear-to-b from-gray-50 to-white pb-20">
+      <JsonLd id="mf-blog-post-schema" data={blogSchema} />
       {/* Header Section */}
       <div className="relative h-[70vh] w-full overflow-hidden">
         <Image

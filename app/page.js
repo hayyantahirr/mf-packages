@@ -7,6 +7,9 @@ import Sec2 from "@/component/home/Sec2";
 import Sec3 from "@/component/home/Sec3";
 import Sec4 from "@/component/home/Sec4";
 import Sec5 from "@/component/home/Sec5";
+import JsonLd from "@/component/JsonLd";
+import { faqData } from "@/config/data/faqs";
+import { buildFaqSchema } from "@/config/utils/schema";
 import React from "react";
 
 export const metadata = {
@@ -43,8 +46,11 @@ export const metadata = {
 };
 
 const page = () => {
+  const faqSchema = buildFaqSchema(faqData);
+
   return (
     <>
+      <JsonLd id="mf-home-faq-schema" data={faqSchema} />
       <Hero />
       <Sec0/>
       {/* Our printing  */}
