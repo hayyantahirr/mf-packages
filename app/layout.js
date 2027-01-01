@@ -3,6 +3,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import Navbar from "@/component/Navbar";
 import Footer from "@/component/Footer";
+import AIChatbot from "@/component/AIChatbot";
 import ReduxProvider from "@/config/redux/ReduxProvider";
 import JsonLd from "@/component/JsonLd";
 import AiReferralTracker from "@/component/AiReferralTracker";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }) {
           <Navbar />
           {children}
           <Footer />
+          <AIChatbot />
         </ReduxProvider>
       </body>
       {gaId && <GoogleAnalytics gaId={gaId} />}
