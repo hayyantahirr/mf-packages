@@ -30,7 +30,7 @@ export const metadata = {
     template: "%s | MF Packages",
   },
   description:
-    "Wholesale flexible packaging manufacturer supplying kraft stand-up zipper pouches, flat-bottom coffee bags, retort pouches & custom logo printing from 1,000 PCS MOQ. Shipping worldwide from Pakistan, China & USA.",
+    "Wholesale flexible packaging manufacturer supplying kraft stand-up zipper pouches, flat-bottom coffee bags, retort pouches & custom logo printing from 1,000 PCS MOQ. Manufactured in Chaozhou, China and printed & distributed from Karachi, Pakistan worldwide.",
   openGraph: {
     type: "website",
     locale: "en_US",

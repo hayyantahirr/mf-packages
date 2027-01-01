@@ -2,7 +2,7 @@ export const faqData = [
   {
     question: "Where are you based and where will the goods be shipped from?",
     answer:
-      "We are based in Shanghai China. The products are shipped from our Shanghai factory to worldwide customers of the below countries by UPS, FedEx, DHL, Aramex, DPEX and other Express Shipping Services.",
+      "Our manufacturing factory is based in Chaozhou, China, with custom printing and sales operations in Karachi, Pakistan. Products are shipped worldwide by UPS, FedEx, DHL, Aramex, DPEX, and other express shipping services.",
   },
   {
     question:

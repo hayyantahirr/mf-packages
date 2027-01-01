@@ -56,7 +56,7 @@ export async function GET() {
   const lines = [
     "# MF Packages",
     "",
-    "> Wholesale flexible packaging manufacturer and custom pouch printing supplier operating since 2018 across the USA (MF-Packages LLC), China (manufacturing), and Karachi, Pakistan (custom printing, sales & global distribution). ISO 9001, ISO 14001, FDA, and FSC certified.",
+    "> Wholesale flexible packaging manufacturer and custom pouch printing supplier operating since 2018 with manufacturing in Chaozhou, China and custom printing, sales & global distribution in Karachi, Pakistan. ISO 9001, ISO 14001, FDA, and FSC certified.",
     "",
     "## Core Facts",
     "- **Canonical Website:** https://mfpackages.com",

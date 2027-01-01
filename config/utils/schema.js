@@ -67,7 +67,6 @@ export function buildSiteGraphSchema() {
         "@type": "Organization",
         "@id": ORG_ID,
         name: "MF Packages",
-        legalName: "MF-Packages LLC",
         url: SITE_URL,
         logo: {
           "@type": "ImageObject",
@@ -75,7 +74,7 @@ export function buildSiteGraphSchema() {
         },
         image: `${SITE_URL}/home_banner.webp`,
         description:
-          "Wholesale flexible packaging manufacturer and custom pouch printing supplier operating across the USA, China, and Karachi, Pakistan since 2018.",
+          "Wholesale flexible packaging manufacturer and custom pouch printing supplier operating since 2018 with manufacturing in Chaozhou, China and custom printing & distribution in Karachi, Pakistan.",
         foundingDate: "2018",
         email: "mfpackages0@gmail.com",
         telephone: "+92-332-2464729",

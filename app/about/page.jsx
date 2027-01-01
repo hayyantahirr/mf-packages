@@ -21,7 +21,7 @@ export const metadata = {
     absolute: "About MF Packages | Flexible Packaging Manufacturer",
   },
   description:
-    "Operating since 2018 across the USA, China, and Karachi, Pakistan, MF Packages manufactures ISO, FDA & FSC certified kraft, foil, and custom printed pouches shipped worldwide.",
+    "Operating since 2018 with manufacturing in Chaozhou, China and printing & distribution in Karachi, Pakistan, MF Packages produces ISO, FDA & FSC certified kraft, foil, and custom pouches shipped worldwide.",
   alternates: {
     canonical: "/about",
   },
@@ -30,7 +30,7 @@ export const metadata = {
     url: "https://mfpackages.com/about",
     title: "About MF Packages | Flexible Packaging Manufacturer",
     description:
-      "ISO, FDA & FSC certified flexible packaging manufacturer operating across the USA, China, and Pakistan with HP Indigo digital, offset, and gravure printing.",
+      "ISO, FDA & FSC certified flexible packaging manufacturer operating across Chaozhou, China and Karachi, Pakistan with HP Indigo digital, offset, and gravure printing.",
     images: [
       {
         url: "/about/factory.webp",
@@ -44,7 +44,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "About MF Packages | Flexible Packaging Manufacturer",
     description:
-      "ISO, FDA & FSC certified flexible packaging manufacturer serving USA, China, Pakistan, and worldwide.",
+      "ISO, FDA & FSC certified flexible packaging manufacturer operating in Chaozhou, China and Karachi, Pakistan, shipping worldwide.",
     images: ["/about/factory.webp"],
   },
 };
@@ -66,7 +66,7 @@ export default async function AboutPage() {
           <div className="space-y-6 animate-fade-in text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-orange/10 border border-brand-orange/20 text-brand-orange text-xs font-medium uppercase tracking-wider">
               <Globe2 className="w-3.5 h-3.5" />
-              <span>Est. 2018 | USA · China · Pakistan</span>
+              <span>Est. 2018 | China · Pakistan</span>
             </div>
             <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-brand-text">
               Crafting Excellence, <br />
@@ -75,10 +75,11 @@ export default async function AboutPage() {
               </span>
             </h1>
             <p className="text-base text-brand-text/70 leading-relaxed max-w-lg mx-auto lg:mx-0">
-              MF-Packages LLC, registered in the USA, is a premier printing and
-              packaging specialist with a global manufacturing footprint in
-              China and Pakistan. Since 2018, we have been dedicated to merging
-              technical innovation with sustainable practices.
+              MF Packages is a premier printing and packaging specialist with
+              manufacturing in Chaozhou, China and custom printing, sales, and
+              distribution in Karachi, Pakistan. Since 2018, we have been
+              dedicated to merging technical innovation with sustainable
+              practices.
             </p>
           </div>
 
@@ -113,7 +114,7 @@ export default async function AboutPage() {
               },
               {
                 label: "Global Presence",
-                val: "USA/CN/PK",
+                val: "CN / PK",
                 desc: "Cross-continental manufacturing & sales.",
                 icon: Building2,
               },

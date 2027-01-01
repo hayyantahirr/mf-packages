@@ -17,7 +17,7 @@ export const metadata = {
     absolute: "MF Packages | Flexible Packaging & Custom Pouches",
   },
   description:
-    "Wholesale flexible packaging manufacturer in Karachi, Pakistan with China & USA presence. Order kraft stand-up zipper pouches, flat-bottom coffee bags & custom printed pouches from 1,000 PCS MOQ.",
+    "Wholesale flexible packaging manufacturer with production in Chaozhou, China and printing & sales in Karachi, Pakistan. Order kraft stand-up zipper pouches, flat-bottom coffee bags & custom printed pouches from 1,000 PCS MOQ.",
   alternates: {
     canonical: "/",
   },
@@ -47,26 +47,25 @@ export const metadata = {
 
 const page = () => {
   const faqSchema = buildFaqSchema(faqData);
-
   return (
     <>
       <JsonLd id="mf-home-faq-schema" data={faqSchema} />
       <Hero />
-      <Sec0/>
+      <Sec0 />
       {/* Our printing  */}
-      <Sec5/>
+      <Sec5 />
       {/* Partner & Distributor */}
       <Partnership />
       {/* Our Process */}
       <Sec2 />
       {/* Our Certifications */}
-      <Sec3/>
+      <Sec3 />
       {/* Our Top Clients */}
       <Sec1 />
       {/* Team */}
-      <Sec4/>
+      <Sec4 />
       {/* FAQs */}
-      <FAQs/>
+      <FAQs />
     </>
   );
 };
