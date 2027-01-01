@@ -8,6 +8,7 @@ import Link from "next/link";
 import { removeItem, toggleCart, setCartOpen } from "./cartSlice";
 import { convertPrice, formatPrice } from "@/config/utils/currencyUtils";
 import { getOptimizedImageUrl } from "@/config/utils/imageUtils";
+import { trackBeginCheckout } from "@/config/utils/analytics";
 import { AlertCircle } from "lucide-react";
 
 /**
@@ -181,6 +182,11 @@ const CartDropdown = () => {
                   e.preventDefault();
                   alert(`Please switch your currency back to ${cartCurrency} to proceed to checkout.`);
                 } else {
+                  trackBeginCheckout({
+                    items,
+                    totalValue: grandTotal,
+                    currency: selectedCurrency,
+                  });
                   dispatch(setCartOpen(false));
                 }
               }}

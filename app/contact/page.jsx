@@ -13,6 +13,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { submitContactForm } from "@/api/contacts";
+import { trackGenerateLead } from "@/config/utils/analytics";
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -24,6 +25,14 @@ const ContactPage = () => {
   });
   const [status, setStatus] = useState("idle"); // idle, submitting, success, error
   const [errorMsg, setErrorMsg] = useState("");
+  const [lastMessageId, setLastMessageId] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+
+  const generateMessageId = () => {
+    const timestamp = Date.now().toString(36).slice(-4).toUpperCase();
+    const random = Math.random().toString(36).substring(2, 6).toUpperCase();
+    return `MFQ-${timestamp}${random}`;
+  };
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -34,9 +43,33 @@ const ContactPage = () => {
     setStatus("submitting");
     setErrorMsg("");
 
+    // Silently ignore spam bots that fill the hidden honeypot field
+    if (honeypot.trim()) {
+      setStatus("success");
+      return;
+    }
+
+    const messageId = generateMessageId();
+    const submittedData = { ...formData, messageId };
+
     try {
-      const docRef = await submitContactForm(formData);
-      console.log("Document written with ID: ", docRef.id);
+      const docRef = await submitContactForm(submittedData);
+      setLastMessageId(messageId);
+
+      // Fire-and-forget confirmation + admin alert emails (non-blocking)
+      fetch("/api/emails/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firestoreDocId: docRef.id,
+          website: honeypot,
+          ...submittedData,
+        }),
+      }).catch((emailErr) => {
+        console.error("Contact email trigger failed:", emailErr);
+      });
+
+      trackGenerateLead({ subject: formData.subject || "Quote Request" });
       setStatus("success");
       setFormData({
         name: "",
@@ -45,8 +78,8 @@ const ContactPage = () => {
         subject: "",
         message: "",
       });
-      // Reset success status after 5 seconds
-      setTimeout(() => setStatus("idle"), 5000);
+      // Reset success status after 8 seconds
+      setTimeout(() => setStatus("idle"), 8000);
     } catch (error) {
       console.error("Error adding document: ", error);
       setStatus("error");
@@ -63,7 +96,7 @@ const ContactPage = () => {
             Get In <span className="text-brand-orange">Touch</span>
           </h1>
           <p className="text-lg md:text-xl text-brand-text/70 max-w-2xl mx-auto">
-            Have questions about our eco-friendly packaging? We're here to help
+            Have questions about our eco-friendly packaging? We&apos;re here to help
             24/7
           </p>
         </div>
@@ -76,6 +109,28 @@ const ContactPage = () => {
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Hidden honeypot field to silently trap automated spam bots */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: "-9999px",
+                  width: "1px",
+                  height: "1px",
+                  overflow: "hidden",
+                }}
+              >
+                <label htmlFor="contact-website-hp">Website</label>
+                <input
+                  id="contact-website-hp"
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
               <div>
                 <label className="block text-sm font-semibold text-brand-text/70 mb-2">
                   Your Name
@@ -173,10 +228,12 @@ const ContactPage = () => {
               </button>
 
               {status === "success" && (
-                <div className="flex items-center space-x-2 text-brand-success bg-brand-success/10 p-4 rounded-xl border border-brand-success/20">
-                  <CheckCircle2 className="w-5 h-5" />
+                <div className="flex items-start space-x-2 text-brand-success bg-brand-success/10 p-4 rounded-xl border border-brand-success/20">
+                  <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
                   <span className="font-medium">
-                    Message sent successfully! We'll get back to you soon.
+                    Message sent successfully!
+                    {lastMessageId ? ` Your Message ID is ${lastMessageId}.` : ""}{" "}
+                    We&apos;ve sent a confirmation email and will get back to you soon.
                   </span>
                 </div>
               )}
@@ -214,7 +271,7 @@ const ContactPage = () => {
 
               {/* Email */}
               <a
-                href="mailto:info@mfpackages.com"
+                href="mailto:mfpackages0@gmail.com"
                 className="flex items-center space-x-4 bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 border border-brand-dark/5 group"
               >
                 <div className="p-3 bg-brand-orange rounded-xl">
@@ -225,7 +282,7 @@ const ContactPage = () => {
                     Email Us
                   </div>
                   <div className="text-brand-dark font-bold group-hover:text-brand-orange transition-colors break-all">
-                    info@mfpackages.com
+                    mfpackages0@gmail.com
                   </div>
                 </div>
               </a>
@@ -259,7 +316,7 @@ const ContactPage = () => {
                 </a>
 
                 <a
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/MFPackages"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex flex-col items-center space-y-2 p-4 bg-brand-section hover:bg-brand-orange/10 rounded-xl transition-all duration-300 hover:scale-105 group"
@@ -271,7 +328,7 @@ const ContactPage = () => {
                 </a>
 
                 <a
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/mfpackages/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex flex-col items-center space-y-2 p-4 bg-brand-section hover:bg-brand-orange/10 rounded-xl transition-all duration-300 hover:scale-105 group"

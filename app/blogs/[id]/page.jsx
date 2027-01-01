@@ -5,23 +5,58 @@ import { Calendar, Clock, ArrowLeft, Leaf, Recycle, Globe } from "lucide-react";
 import { getBlogById } from "@/api/blogs";
 import { notFound } from "next/navigation";
 import { getOptimizedImageUrl } from "@/config/utils/imageUtils";
+import Breadcrumbs from "@/component/Breadcrumbs";
+import JsonLd from "@/component/JsonLd";
+import { buildBlogPostingSchema } from "@/config/utils/schema";
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
   try {
     const blog = await getBlogById(id);
     if (blog) {
+      const description =
+        (blog.excerpt && blog.excerpt.trim()) ||
+        `Read "${blog.title}" on the MF Packages flexible packaging & sustainability blog.`;
+      const ogImage = blog.image
+        ? getOptimizedImageUrl(blog.image, { width: 1200 })
+        : "/about/eco_packaging.webp";
+
       return {
-        title: `${blog.title} | MF Packages Blog`,
-        description: "Read this packaging article from MF Packages.",
+        title: blog.title,
+        description,
+        alternates: {
+          canonical: `/blogs/${encodeURIComponent(id)}`,
+        },
+        openGraph: {
+          type: "article",
+          url: `https://mfpackages.com/blogs/${encodeURIComponent(id)}`,
+          title: `${blog.title} | MF Packages`,
+          description,
+          ...(blog.date ? { publishedTime: blog.date } : {}),
+          images: [
+            {
+              url: ogImage,
+              width: 1200,
+              height: 630,
+              alt: `${blog.title} — MF Packages Packaging Guide`,
+            },
+          ],
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: `${blog.title} | MF Packages`,
+          description,
+          images: [ogImage],
+        },
       };
     }
   } catch (err) {
     console.error("Error generating blog metadata:", err);
   }
   return {
-    title: "Blog Post | MF Packages",
-    description: "Read the latest packaging article from MF Packages.",
+    title: "Packaging Article",
+    description:
+      "Read flexible packaging and sustainability insights from MF Packages.",
   };
 }
 
@@ -65,19 +100,22 @@ export default async function BlogPage({ params }) {
 
   const Icon = getCategoryIcon(blog.category);
   const colorClass = getCategoryColor(blog.category);
+  const blogSchema = buildBlogPostingSchema({ blog, id });
 
   return (
     <div className="min-h-screen bg-linear-to-b from-gray-50 to-white pb-20">
+      <JsonLd id="mf-blog-post-schema" data={blogSchema} />
       {/* Header Section */}
       <div className="relative h-[70vh] w-full overflow-hidden">
         <Image
           src={getOptimizedImageUrl(
             blog.image || "/carousel/brown-kraft-flat-bottom.webp"
           )}
-          alt={blog.title}
+          alt={`${blog.title} — MF Packages flexible packaging article cover`}
           fill
           className="object-cover"
           priority
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent"></div>
 
@@ -95,6 +133,14 @@ export default async function BlogPage({ params }) {
         {/* Blog Header Info */}
         <div className="absolute bottom-12 left-0 w-full px-8">
           <div className="max-w-4xl mx-auto space-y-6">
+            <Breadcrumbs
+              dark
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Blog", href: "/blogs" },
+                { label: blog.title },
+              ]}
+            />
             <div
               className={`inline-flex items-center space-x-2 bg-linear-to-r ${colorClass} text-white px-6 py-2 rounded-full text-sm font-bold shadow-xl`}
             >
@@ -149,13 +195,27 @@ export default async function BlogPage({ params }) {
               </p>
             </div>
           </div>
-          <Link
-            href="/blogs"
-            className="text-green-600 font-bold hover:text-green-700 transition-colors flex items-center space-x-1"
-          >
-            <span>Explore more insights</span>
-            <ArrowLeft className="w-4 h-4 rotate-180" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/shop"
+              className="px-5 py-2.5 bg-brand-dark text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-brand-orange transition-colors"
+            >
+              Browse Packaging Catalog
+            </Link>
+            <Link
+              href="/printing"
+              className="px-5 py-2.5 border border-brand-dark/20 text-brand-dark text-xs font-bold uppercase tracking-wider rounded-xl hover:border-brand-orange hover:text-brand-orange transition-colors"
+            >
+              Custom Printing
+            </Link>
+            <Link
+              href="/blogs"
+              className="text-green-600 font-bold hover:text-green-700 transition-colors flex items-center space-x-1"
+            >
+              <span>Explore more insights</span>
+              <ArrowLeft className="w-4 h-4 rotate-180" />
+            </Link>
+          </div>
         </div>
       </div>
     </div>

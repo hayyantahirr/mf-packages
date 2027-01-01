@@ -1,27 +1,133 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import PrintingMethodsSection from "@/component/printing/PrintingMethodsSection";
+import Breadcrumbs from "@/component/Breadcrumbs";
+import JsonLd from "@/component/JsonLd";
+import {
+  buildFaqSchema,
+  buildPrintingServiceSchema,
+} from "@/config/utils/schema";
 
 export const metadata = {
-  title: "Printing Services | MF Packages",
+  title: "Custom Pouch Printing — Gravure, Screen & Offset",
   description:
-    "Explore MF Packages' premium printing services — Gravure and Screen Printing with minimum order quantities, turnaround times, and vibrant custom branding for your packaging.",
+    "Custom logo printing on stand-up pouches, kraft bags & coffee packaging. Choose Gravure, Screen, Offset, or Single Pass printing starting from 500–1,000 PCS MOQ with no cylinder charges.",
+  alternates: {
+    canonical: "/printing",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://mfpackages.com/printing",
+    title: "Custom Pouch Printing — Gravure, Screen & Offset | MF Packages",
+    description:
+      "Explore Gravure, Screen, Offset, and Single Pass pouch printing with transparent MOQs, turnaround times, and real production samples.",
+    images: [
+      {
+        url: "/printing-engineer.webp",
+        width: 1200,
+        height: 630,
+        alt: "MF Packages custom Gravure and Screen pouch printing services",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Custom Pouch Printing — Gravure, Screen & Offset | MF Packages",
+    description:
+      "Custom logo printing on stand-up pouches and kraft bags starting from 1,000 PCS MOQ with no cylinder charges.",
+    images: ["/printing-engineer.webp"],
+  },
 };
 
+const PRINTING_COMPARISON_ROWS = [
+  {
+    id: "single-pass",
+    method: "Single Pass Digital",
+    moq: "500 PCS",
+    leadTime: "5–10 business days",
+    colors: "Full-color CMYK + variable data",
+    setup: "No plates or cylinders",
+    bestFor: "Short runs, product launches, seasonal proofs",
+  },
+  {
+    id: "screen",
+    method: "Screen Printing",
+    moq: "1,000 PCS",
+    leadTime: "10–15 business days",
+    colors: "1–3 opaque spot & metallic inks",
+    setup: "Mesh stencil (No cylinder charges)",
+    bestFor: "Startups & bold logos on stock kraft/foil pouches",
+  },
+  {
+    id: "offset",
+    method: "Offset Printing",
+    moq: "1,000 PCS",
+    leadTime: "15–20 business days",
+    colors: "Pantone-matched fine multi-element print",
+    setup: "Metal plates",
+    bestFor: "Mid-volume retail brands needing exact color matching",
+  },
+  {
+    id: "gravure",
+    method: "Gravure Printing",
+    moq: "40,000–60,000 PCS",
+    leadTime: "30–45 business days",
+    colors: "Up to 10-color photographic gradients",
+    setup: "Engraved copper/steel cylinders",
+    bestFor: "Mass-market FMCG & lowest unit cost at high volume",
+  },
+];
+
+const PRINTING_FAQS = [
+  {
+    question: "Which custom pouch printing method has the lowest minimum order quantity (MOQ)?",
+    answer:
+      "Single Pass digital printing offers the lowest MOQ starting at 500 pieces with a 5 to 10 business day turnaround and zero plate fees. For custom logo printing on stock kraft or barrier pouches, Screen Printing starts at 1,000 pieces per size.",
+  },
+  {
+    question: "Are there cylinder charges for custom printed stand-up pouches?",
+    answer:
+      "No cylinder charges apply for Screen Printing, Offset Printing, or Single Pass digital runs on in-stock pouch sizes starting at 1,000 pieces. Engraved cylinders are only required for high-volume rotogravure orders of 40,000 to 60,000 pieces or more.",
+  },
+  {
+    question: "How long does custom pouch printing and delivery take?",
+    answer:
+      "Production takes 5 to 10 business days for Single Pass digital, 10 to 15 business days for Screen Printing, 15 to 20 business days for Offset Printing, and 30 to 45 business days for Gravure Printing. Worldwide express courier shipping via DHL, UPS, or FedEx adds 8 to 10 working days.",
+  },
+  {
+    question: "Are MF Packages custom printing inks food-safe?",
+    answer:
+      "Yes. MF Packages uses food-safe, solvent-free ink systems paired with FDA-compliant barrier films and FSC-certified Kraft paper substrates manufactured under ISO 9001 and ISO 14001 quality management standards.",
+  },
+];
+
 export default function PrintingPage() {
+  const serviceSchema = buildPrintingServiceSchema({
+    name: "Custom Flexible Packaging Printing Services",
+    description:
+      "Gravure, Screen, Offset, and Single Pass custom logo printing on stand-up pouches, kraft paper bags, coffee bags, and barrier packaging starting from 500 to 1,000 PCS MOQ.",
+    path: "/printing",
+    image: "/printing-engineer.webp",
+  });
+  const printingFaqSchema = buildFaqSchema(PRINTING_FAQS);
+
   return (
     <main className="min-h-screen bg-brand-bg overflow-x-hidden">
+      <JsonLd id="mf-printing-service-schema" data={serviceSchema} />
+      <JsonLd id="mf-printing-faq-schema" data={printingFaqSchema} />
       {/* ── HERO ────────────────────────────────────────────── */}
       <section className="relative pt-32 pb-24 md:pt-44 md:pb-32 overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0 z-0">
           <Image
             src="/print-banner.svg"
-            alt="Printing Hero Background"
+            alt=""
+            aria-hidden="true"
             fill
             priority
+            fetchPriority="high"
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-brand-dark/85" />
@@ -37,12 +143,14 @@ export default function PrintingPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-white/50 text-xs font-bold uppercase tracking-widest mb-8">
-            <Link href="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-            <ChevronRight size={12} />
-            <span className="text-brand-orange">Printing</span>
+          <div className="mb-8">
+            <Breadcrumbs
+              dark
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Printing" },
+              ]}
+            />
           </div>
 
           {/* Badge */}
@@ -107,6 +215,106 @@ export default function PrintingPage() {
 
           {/* Method Cards — interactive client component with "See Samples" modal */}
           <PrintingMethodsSection />
+        </div>
+      </section>
+
+      {/* ── PRINTING METHODS COMPARISON TABLE (AEO / GEO Structured Comparison) ── */}
+      <section
+        aria-labelledby="printing-comparison-heading"
+        className="py-12 px-4 sm:px-6 lg:px-8"
+      >
+        <div className="max-w-7xl mx-auto bg-white rounded-[2.5rem] border border-gray-100 shadow-sm p-8 md:p-12 space-y-6">
+          <div className="space-y-2 border-b border-gray-100 pb-6">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-orange">
+              Side-by-Side Comparison
+            </span>
+            <h2
+              id="printing-comparison-heading"
+              className="text-2xl md:text-4xl font-black text-brand-dark tracking-tight"
+            >
+              Gravure vs. Screen vs. Offset vs. Single Pass Printing
+            </h2>
+            <p className="text-sm md:text-base text-brand-dark/65 max-w-3xl">
+              Compare minimum order quantities, lead times, plate requirements, and ideal packaging applications before requesting a custom print quote.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-gray-100 text-[10px] font-black uppercase tracking-widest text-brand-dark/50">
+                  <th className="py-3 pr-4">Method</th>
+                  <th className="py-3 px-4">Minimum Order Qty</th>
+                  <th className="py-3 px-4">Lead Time</th>
+                  <th className="py-3 px-4">Color Capability</th>
+                  <th className="py-3 px-4">Plate / Cylinder Setup</th>
+                  <th className="py-3 pl-4">Best For</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-50 text-sm">
+                {PRINTING_COMPARISON_ROWS.map((row) => (
+                  <tr
+                    key={row.id}
+                    className="hover:bg-brand-section/40 transition-colors"
+                  >
+                    <td className="py-4 pr-4 font-black text-brand-dark whitespace-nowrap">
+                      <Link
+                        href={`/printing/${row.id}`}
+                        className="hover:text-brand-orange transition-colors underline decoration-brand-orange/30 underline-offset-4"
+                      >
+                        {row.method}
+                      </Link>
+                    </td>
+                    <td className="py-4 px-4 font-bold text-brand-orange whitespace-nowrap">
+                      {row.moq}
+                    </td>
+                    <td className="py-4 px-4 font-semibold text-brand-dark/80 whitespace-nowrap">
+                      {row.leadTime}
+                    </td>
+                    <td className="py-4 px-4 text-brand-dark/75">{row.colors}</td>
+                    <td className="py-4 px-4 text-brand-dark/75">{row.setup}</td>
+                    <td className="py-4 pl-4 text-brand-dark/75">{row.bestFor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* ── ANSWER-FIRST PRINTING FAQS ────────────────────────────────────────── */}
+      <section
+        aria-labelledby="printing-faq-heading"
+        className="py-12 px-4 sm:px-6 lg:px-8"
+      >
+        <div className="max-w-5xl mx-auto space-y-8">
+          <div className="text-center space-y-2">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-brand-orange">
+              Quick Answers
+            </span>
+            <h2
+              id="printing-faq-heading"
+              className="text-2xl md:text-4xl font-black text-brand-dark tracking-tight"
+            >
+              Custom Pouch Printing FAQs
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {PRINTING_FAQS.map((faq, idx) => (
+              <article
+                key={idx}
+                className="bg-white rounded-3xl border border-gray-100 shadow-sm p-7 space-y-3"
+              >
+                <h3 className="text-base font-black text-brand-dark leading-snug">
+                  {faq.question}
+                </h3>
+                <p className="text-sm text-brand-dark/70 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

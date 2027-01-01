@@ -13,8 +13,34 @@ import { getBlogs } from "@/api/blogs";
 import BlogGrid from "./BlogGrid";
 
 export const metadata = {
-  title: "Packaging Blog | Industry Insights & Sustainability Updates",
-  description: "Stay up to date with the latest flexible packaging trends, food safety compliance, FDA regulations, and eco-friendly packaging materials.",
+  title: "Flexible Packaging Blog & Sustainability Guides",
+  description:
+    "Read expert guides on biodegradable kraft pouches, food-grade barrier films, FDA packaging compliance, and custom pouch printing best practices from MF Packages.",
+  alternates: {
+    canonical: "/blogs",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://mfpackages.com/blogs",
+    title: "Flexible Packaging Blog & Sustainability Guides | MF Packages",
+    description:
+      "Industry insights on eco-friendly kraft pouches, food safety regulations, and custom packaging design.",
+    images: [
+      {
+        url: "/about/eco_packaging.webp",
+        width: 1200,
+        height: 630,
+        alt: "MF Packages flexible packaging blog and eco-friendly packaging guides",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Flexible Packaging Blog & Sustainability Guides | MF Packages",
+    description:
+      "Guides on biodegradable kraft pouches, food safety compliance, and custom packaging printing.",
+    images: ["/about/eco_packaging.webp"],
+  },
 };
 
 const BlogsPage = async () => {

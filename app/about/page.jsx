@@ -12,10 +12,41 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import FAQs from "@/component/FAQs";
+import JsonLd from "@/component/JsonLd";
+import { faqData } from "@/config/data/faqs";
+import { buildFaqSchema } from "@/config/utils/schema";
 
 export const metadata = {
-  title: "About Us | Sustainable Flexible Packaging Specialists",
-  description: "Discover MF Packages. Operating since 2018 in the USA, China, and Pakistan, we specialize in high-end, FDA & FSC certified flexible packaging solutions.",
+  title: {
+    absolute: "About MF Packages | Flexible Packaging Manufacturer",
+  },
+  description:
+    "Operating since 2018 with manufacturing in Chaozhou, China and printing & distribution in Karachi, Pakistan, MF Packages produces ISO, FDA & FSC certified kraft, foil, and custom pouches shipped worldwide.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://mfpackages.com/about",
+    title: "About MF Packages | Flexible Packaging Manufacturer",
+    description:
+      "ISO, FDA & FSC certified flexible packaging manufacturer operating across Chaozhou, China and Karachi, Pakistan with HP Indigo digital, offset, and gravure printing.",
+    images: [
+      {
+        url: "/about/factory.webp",
+        width: 1200,
+        height: 630,
+        alt: "MF Packages custom flexible packaging and HP Indigo printing facility",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About MF Packages | Flexible Packaging Manufacturer",
+    description:
+      "ISO, FDA & FSC certified flexible packaging manufacturer operating in Chaozhou, China and Karachi, Pakistan, shipping worldwide.",
+    images: ["/about/factory.webp"],
+  },
 };
 
 /**
@@ -24,15 +55,18 @@ export const metadata = {
  * Highlighting global presence, technical excellence, and sustainability.
  */
 export default async function AboutPage() {
+  const faqSchema = buildFaqSchema(faqData);
+
   return (
     <main className="min-h-screen text-brand-text bg-brand-bg selection:bg-brand-orange/30">
+      <JsonLd id="mf-about-faq-schema" data={faqSchema} />
       {/* 1. Hero Section: Company Identity & Global Presence */}
       <section className="relative pt-32 pb-16 px-5 overflow-hidden">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
           <div className="space-y-6 animate-fade-in text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-orange/10 border border-brand-orange/20 text-brand-orange text-xs font-medium uppercase tracking-wider">
               <Globe2 className="w-3.5 h-3.5" />
-              <span>Est. 2018 | USA · China · Pakistan</span>
+              <span>Est. 2018 | China · Pakistan</span>
             </div>
             <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight text-brand-text">
               Crafting Excellence, <br />
@@ -41,21 +75,23 @@ export default async function AboutPage() {
               </span>
             </h1>
             <p className="text-base text-brand-text/70 leading-relaxed max-w-lg mx-auto lg:mx-0">
-              MF-Packages LLC, registered in the USA, is a premier printing and
-              packaging specialist with a global manufacturing footprint in
-              China and Pakistan. Since 2018, we have been dedicated to merging
-              technical innovation with sustainable practices.
+              MF Packages is a premier printing and packaging specialist with
+              manufacturing in Chaozhou, China and custom printing, sales, and
+              distribution in Karachi, Pakistan. Since 2018, we have been
+              dedicated to merging technical innovation with sustainable
+              practices.
             </p>
           </div>
 
           <div className="relative group overflow-hidden rounded-2xl border border-brand-dark/10 shadow-xl max-w-md mx-auto lg:ml-auto lg:mr-0">
             <Image
               src={"/about/factory.webp"}
-              alt="MF Packages Printing Facility"
+              alt="MF Packages custom flexible packaging and HP Indigo printing facility"
               width={600}
               height={450}
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               priority
+              fetchPriority="high"
             />
             <div className="absolute inset-0 bg-linear-to-t from-brand-dark via-transparent to-transparent opacity-30" />
           </div>
@@ -78,7 +114,7 @@ export default async function AboutPage() {
               },
               {
                 label: "Global Presence",
-                val: "USA/CN/PK",
+                val: "CN / PK",
                 desc: "Cross-continental manufacturing & sales.",
                 icon: Building2,
               },
@@ -181,7 +217,7 @@ export default async function AboutPage() {
           <div className="relative group rounded-3xl overflow-hidden border border-white/10">
             <Image
               src={"/about/eco_packaging.webp"}
-              alt="Eco-friendly food packaging"
+              alt="FDA and FSC certified eco-friendly kraft paper food packaging pouches"
               width={800}
               height={800}
               className="object-cover"
@@ -309,7 +345,7 @@ export default async function AboutPage() {
 
                 <Image
                   src={"/about/global_shipping.webp"}
-                  alt="Global Shipping Logistics"
+                  alt="MF Packages global wholesale packaging shipping via DHL, UPS, and FedEx"
                   width={600}
                   height={800}
                   className="w-full h-auto object-cover transform scale-100 group-hover:scale-[1.03] transition-transform duration-1000 origin-bottom"
@@ -332,10 +368,23 @@ export default async function AboutPage() {
             sustainable, high-quality solutions.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/contact">
-              <button className="px-8 py-3 bg-brand-orange hover:bg-brand-orange/90 text-white font-bold rounded-xl transition-all hover:scale-105 shadow-lg shadow-brand-orange/20">
-                Reach us Now !
-              </button>
+            <Link
+              href="/contact"
+              className="px-8 py-3 bg-brand-orange hover:bg-brand-orange/90 text-white font-bold rounded-xl transition-all hover:scale-105 shadow-lg shadow-brand-orange/20"
+            >
+              Reach us Now !
+            </Link>
+            <Link
+              href="/shop"
+              className="px-8 py-3 bg-brand-dark hover:bg-brand-dark/90 text-white font-bold rounded-xl transition-all hover:scale-105 shadow-lg"
+            >
+              Browse Packaging Catalog
+            </Link>
+            <Link
+              href="/printing"
+              className="px-8 py-3 border border-brand-dark/20 hover:border-brand-orange text-brand-dark hover:text-brand-orange font-bold rounded-xl transition-all"
+            >
+              Custom Printing Services
             </Link>
           </div>
         </div>

@@ -1,23 +1,46 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { getProducts } from "@/api/products";
+import { getAllProductCollections } from "@/api/products";
 
 export const metadata = {
-  title: "Shop Packaging | Certified Kraft Pouches & Custom Bags",
-  description: "Browse our catalog of food-safe, certified, and eco-friendly flexible packaging solutions. Find kraft standup pouches, flat bottom, spout, and retort bags.",
+  title: "Wholesale Stand-Up Pouches & Packaging Catalog",
+  description:
+    "Shop wholesale kraft paper stand-up zipper pouches, flat-bottom coffee bags, aluminum foil, retort & spout pouches. Order from 50 PCS in stock or 1,000 PCS custom printed.",
+  alternates: {
+    canonical: "/shop",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://mfpackages.com/shop",
+    title: "Wholesale Stand-Up Pouches & Packaging Catalog | MF Packages",
+    description:
+      "Browse FDA & FSC certified kraft stand-up pouches, flat-bottom coffee bags, aluminum foil, spout & retort pouches with wholesale tiered pricing.",
+    images: [
+      {
+        url: "/categories_banner.webp",
+        width: 1200,
+        height: 630,
+        alt: "MF Packages wholesale stand-up pouch and flexible packaging categories",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Wholesale Stand-Up Pouches & Packaging Catalog | MF Packages",
+    description:
+      "Browse wholesale kraft stand-up pouches, coffee bags, aluminum foil, retort & spout pouches with tiered pricing.",
+    images: ["/categories_banner.webp"],
+  },
 };
 import {
   ArrowLeft,
   LayoutGrid,
   ShoppingBag,
-  Loader2,
   ChevronRight,
-  Filter,
-  Home,
 } from "lucide-react";
 import ProductCard from "@/component/shop/ProductCard";
-import { calculateTieredPrice } from "@/config/utils/pricing";
+import Breadcrumbs from "@/component/Breadcrumbs";
 
 const categories = [
   {
@@ -38,104 +61,25 @@ const categories = [
   { name: "Coffee filters", image: "/categories/coffee_filter.webp" },
 ];
 
-const Breadcrumbs = ({ activeCategory }) => (
-  <nav className="flex mb-6 animate-fade-in" aria-label="Breadcrumb">
-    <ol className="inline-flex items-center space-x-1 md:space-x-2">
-      <li className="inline-flex items-center">
-        <Link
-          href="/"
-          className="inline-flex items-center text-[10px] uppercase tracking-widest font-black text-brand-text/40 hover:text-brand-orange transition-colors gap-2"
-        >
-          <Home size={12} />
-          Home
-        </Link>
-      </li>
-      <li>
-        <div className="flex items-center">
-          <ChevronRight size={12} className="text-brand-text/10 mx-1" />
-          <Link
-            href="/shop"
-            className={`text-[10px] uppercase tracking-widest font-black transition-colors ${
-              !activeCategory
-                ? "text-brand-dark"
-                : "text-brand-text/40 hover:text-brand-orange"
-            }`}
-          >
-            Shop
-          </Link>
-        </div>
-      </li>
-      {activeCategory && (
-        <li aria-current="page">
-          <div className="flex items-center">
-            <ChevronRight size={12} className="text-brand-text/10 mx-1" />
-            <span className="text-[10px] uppercase tracking-widest font-black text-brand-orange truncate max-w-37.5 md:max-w-none">
-              {activeCategory}
-            </span>
-          </div>
-        </li>
-      )}
-    </ol>
-  </nav>
-);
-
 export default async function ShopPage({ searchParams }) {
   const resolvedParams = await searchParams;
   const activeCategory = resolvedParams.category || null;
 
-  let products = [];
+  const breadcrumbItems = [
+    { label: "Home", href: "/" },
+    { label: "Shop", href: "/shop" },
+    ...(activeCategory ? [{ label: activeCategory }] : []),
+  ];
+
+  let collections = [];
   let error = null;
 
   try {
-    products = await getProducts();
+    collections = await getAllProductCollections();
   } catch (err) {
     console.error("Error fetching products:", err);
     error = "Unable to connect to inventory. Please refresh the page.";
   }
-
-  const groupedProducts = products.reduce((acc, product) => {
-    const { name } = product;
-
-    // Calculate actual min and max for this specific variation across all tiered quantities
-    const possibleQuantities =
-      product.useTieredPricing &&
-      product.tieredPrices &&
-      Object.keys(product.tieredPrices).length > 0
-        ? Object.keys(product.tieredPrices).map(Number)
-        : [50, 100, 500, 1000];
-    const itemPrices = possibleQuantities.map((qty) =>
-      calculateTieredPrice(
-        qty,
-        product.price,
-        product.useTieredPricing,
-        product.tieredPrices,
-      ),
-    );
-    const itemMin = Math.min(...itemPrices);
-    const itemMax = Math.max(...itemPrices);
-
-    if (!acc[name]) {
-      acc[name] = {
-        ...product,
-        variations: [],
-        minPrice: itemMin,
-        maxPrice: itemMax,
-      };
-    }
-
-    acc[name].variations.push({
-      ...product,
-      itemMin,
-      itemMax,
-    });
-
-    acc[name].minPrice = Math.min(acc[name].minPrice, itemMin);
-    acc[name].maxPrice = Math.max(acc[name].maxPrice, itemMax);
-
-    return acc;
-  }, {});
-
-  const collections = Object.values(groupedProducts);
 
   const filteredCollections = activeCategory
     ? collections.filter((c) => c.category === activeCategory)
@@ -145,7 +89,7 @@ export default async function ShopPage({ searchParams }) {
     <div className="min-h-screen bg-brand-bg pt-32 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-10">
-          <Breadcrumbs activeCategory={activeCategory} />
+          <Breadcrumbs items={breadcrumbItems} />
         </div>
 
         {/* Conditional Header based on View */}
@@ -200,9 +144,9 @@ export default async function ShopPage({ searchParams }) {
                   {activeCategory}
                 </span>
               </div>
-              <h2 className="text-4xl md:text-6xl font-black text-brand-text tracking-tight">
+              <h1 className="text-4xl md:text-6xl font-black text-brand-text tracking-tight">
                 {activeCategory}
-              </h2>
+              </h1>
             </div>
           </div>
         )}
@@ -226,7 +170,7 @@ export default async function ShopPage({ searchParams }) {
               >
                 <Image
                   src={cat.image}
-                  alt={cat.name}
+                  alt={`${cat.name} wholesale flexible packaging by MF Packages`}
                   fill
                   className="object-cover transition-transform duration-1000"
                 />

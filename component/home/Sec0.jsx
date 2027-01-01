@@ -235,7 +235,7 @@ const Sec0 = () => {
                 >
                   <Image
                     src={cat.image}
-                    alt={cat.label}
+                    alt={`${cat.label} wholesale flexible packaging by MF Packages`}
                     fill
                     className="object-cover transition-transform duration-1000 group-hover:scale-105"
                     sizes="(max-width: 640px) 260px, (max-width: 1024px) 280px, 320px"
@@ -314,7 +314,7 @@ const Sec0 = () => {
                 >
                   <Image
                     src={cat.image}
-                    alt={cat.label}
+                    alt={`${cat.label} wholesale flexible packaging by MF Packages`}
                     fill
                     className="object-cover transition-transform duration-1000 group-hover:scale-105"
                     sizes="(max-width: 640px) 260px, (max-width: 1024px) 280px, 320px"

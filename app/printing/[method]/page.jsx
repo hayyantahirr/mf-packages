@@ -1,10 +1,13 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronRight } from "lucide-react";
 import SamplesGallery from "@/component/printing/SamplesGallery";
 import samplesRegistry from "@/component/printing/samples-registry.json";
 import { printingMethods } from "@/component/printing/PrintingMethodsSection";
+import Breadcrumbs from "@/component/Breadcrumbs";
+import JsonLd from "@/component/JsonLd";
+import { buildPrintingServiceSchema } from "@/config/utils/schema";
 
 const allSamples = [
   {
@@ -86,14 +89,48 @@ export async function generateMetadata({ params }) {
   const methodData = printingMethods.find((m) => m.id === method);
   if (!methodData) {
     return {
-      title: "Printing Samples",
-      description: "View real production samples of our custom printing capabilities.",
+      title: "Custom Packaging Printing Samples",
+      description:
+        "View real production samples of our custom flexible packaging printing capabilities.",
     };
   }
 
+  const registryKey = method === "screen" ? "screen_printing" : method;
+  const folderImages = samplesRegistry[registryKey] || [];
+  const sampleImage =
+    folderImages[0] ||
+    allSamples.find((s) => s.method === methodData.samplesKey)?.image ||
+    "/printing-engineer.webp";
+
+  const title = `${methodData.title} Samples — MOQ & Lead Time`;
+  const description = `Explore real ${methodData.title} pouch samples from MF Packages. MOQ: ${methodData.minQty}, lead time: ${methodData.timeline}. Custom logo printing with worldwide delivery.`;
+
   return {
-    title: `${methodData.title} Samples | MF Packages`,
-    description: `View ${methodData.title} printing samples from MF Packages.`,
+    title,
+    description,
+    alternates: {
+      canonical: `/printing/${encodeURIComponent(methodData.id)}`,
+    },
+    openGraph: {
+      type: "website",
+      url: `https://mfpackages.com/printing/${encodeURIComponent(methodData.id)}`,
+      title: `${title} | MF Packages`,
+      description,
+      images: [
+        {
+          url: sampleImage,
+          width: 1200,
+          height: 630,
+          alt: `${methodData.title} custom flexible packaging pouch sample by MF Packages`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | MF Packages`,
+      description,
+      images: [sampleImage],
+    },
   };
 }
 
@@ -109,8 +146,8 @@ export default async function SamplesPage({ params }) {
   const images = folderImages.length > 0
     ? folderImages.map((src, idx) => ({
         src,
-        label: `${methodData.title} Sample ${idx + 1}`,
-        desc: "High-quality production print",
+        label: `${methodData.title} Custom Pouch Sample ${idx + 1}`,
+        desc: `Production-grade ${methodData.title.toLowerCase()} finish on flexible packaging`,
       }))
     : allSamples
         .filter((s) => s.method === methodData.samplesKey)
@@ -120,20 +157,26 @@ export default async function SamplesPage({ params }) {
           desc: s.desc,
         }));
 
+  const serviceSchema = buildPrintingServiceSchema({
+    name: `${methodData.title} for Flexible Packaging`,
+    description: `${methodData.description} Minimum order quantity: ${methodData.minQty}. Production timeline: ${methodData.timeline}.`,
+    path: `/printing/${encodeURIComponent(methodData.id)}`,
+    image: images[0]?.src || "/printing-engineer.webp",
+  });
+
   return (
     <main className="min-h-screen bg-brand-bg text-brand-dark pt-32 pb-24 px-4 sm:px-6 lg:px-8">
+      <JsonLd id="mf-printing-method-schema" data={serviceSchema} />
       <div className="max-w-7xl mx-auto animate-fade-in">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-brand-dark/50 text-xs font-black uppercase tracking-widest mb-8 select-none">
-          <Link href="/" className="hover:text-brand-dark transition-colors">
-            Home
-          </Link>
-          <ChevronRight size={12} />
-          <Link href="/printing" className="hover:text-brand-dark transition-colors">
-            Printing
-          </Link>
-          <ChevronRight size={12} />
-          <span className={methodData.accentColor}>{methodData.title} Samples</span>
+        <div className="mb-8">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Printing", href: "/printing" },
+              { label: `${methodData.title} Samples` },
+            ]}
+          />
         </div>
 
         {/* Header Section */}
@@ -219,6 +262,35 @@ export default async function SamplesPage({ params }) {
                   </div>
                 ))}
               </div>
+            </div>
+            {/* Other Printing Methods Cross-Links */}
+            <div className="bg-white rounded-3xl border border-gray-200/65 p-6 sm:p-8 shadow-sm space-y-4">
+              <h3 className="text-sm font-black text-brand-dark uppercase tracking-widest border-b border-gray-100 pb-4">
+                Other Printing Methods
+              </h3>
+              <ul className="space-y-2.5">
+                {printingMethods
+                  .filter((m) => m.id !== methodData.id)
+                  .map((other) => (
+                    <li key={other.id}>
+                      <Link
+                        href={`/printing/${other.id}`}
+                        className="flex items-center justify-between p-3 rounded-xl bg-brand-section/50 hover:bg-brand-orange/10 text-xs font-black text-brand-dark hover:text-brand-orange transition-colors"
+                      >
+                        <span>
+                          {other.icon} {other.title}
+                        </span>
+                        <ChevronRight size={14} />
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+              <Link
+                href="/shop"
+                className="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-dark text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-brand-orange transition-colors"
+              >
+                Browse Packaging Catalog
+              </Link>
             </div>
           </div>
         </div>

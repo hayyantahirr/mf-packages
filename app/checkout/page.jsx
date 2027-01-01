@@ -16,6 +16,7 @@ import {
 import Image from "next/image";
 import { convertPrice, formatPrice } from "@/config/utils/currencyUtils";
 import { getOptimizedImageUrl } from "@/config/utils/imageUtils";
+import { trackPurchase } from "@/config/utils/analytics";
 
 /**
  * MF-Packages Checkout Page
@@ -121,7 +122,28 @@ export default function CheckoutPage() {
       };
 
       // Writing to Firestore 'orders' collection via API layer
-      await createOrder(orderData);
+      const docRef = await createOrder(orderData);
+
+      // Fire-and-forget transactional emails (non-blocking so checkout UX never breaks)
+      fetch("/api/emails/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firestoreDocId: docRef.id,
+          shippingFeeConverted: shippingFee,
+          ...orderData,
+        }),
+      }).catch((emailErr) => {
+        console.error("Order email trigger failed:", emailErr);
+      });
+
+      trackPurchase({
+        transactionId: orderId,
+        items: orderData.items,
+        totalValue: grandTotal,
+        shipping: shippingFee,
+        currency: selectedCurrency,
+      });
 
       // POST-ORDER ACTIONS:
       // Reset the Redux cart persistence state
@@ -159,6 +181,7 @@ export default function CheckoutPage() {
             Your order{" "}
             <span className="text-brand-orange font-mono font-bold tracking-wider">{orderIdRef}</span> has
             been placed successfully for <span className="font-extrabold text-brand-dark">{formatPrice(grandTotal, selectedCurrency)}</span>.
+            A confirmation email with payment details is on its way to your inbox.
           </p>
           <div className="space-y-6">
             <button
